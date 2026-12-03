@@ -7,4 +7,4 @@ Each folder holds a short `README.md` listing its files, and two files that link
 | Bug | Symptom | Cause | Fixed in |
 |---|---|---|---|
 | [line-numbers-over-code](line-numbers-over-code/detail.md) | Code shows through the line numbers of an edited example scrolled sideways | Transparent editor gutter | [#50](https://github.com/laudebugs/blog.laudebugs.me/pull/50) |
-| [previews-not-deleted](previews-not-deleted/detail.md) | The preview cleanup job fails when a pull request closes | Wrangler could not find the Worker's name | This PR |
+| [previews-not-deleted](previews-not-deleted/detail.md) | The preview cleanup job fails when a pull request closes | Wrangler could not find the Worker's name | [#57](https://github.com/laudebugs/blog.laudebugs.me/pull/57) |
