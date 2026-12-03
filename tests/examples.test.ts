@@ -49,6 +49,14 @@ describe('the built post', () => {
     expect(readdirSync(join(inject('siteDir'), '_astro')).some((name) => name.startsWith('code-editor.'))).toBe(true);
   });
 
+  it('ships TypeScript and its library files apart from the page, for the editor to fetch', () => {
+    expect(page).not.toMatch(/types-worker|typescript-libs/);
+    const site = inject('siteDir');
+    expect(readdirSync(join(site, '_astro')).some((name) => name.startsWith('types-worker'))).toBe(true);
+    const libs = JSON.parse(readFileSync(join(site, 'assets/typescript-libs.json'), 'utf8'));
+    expect(Object.keys(libs)).toEqual(expect.arrayContaining(['lib.es5.d.ts', 'lib.webworker.d.ts']));
+  });
+
   it('keeps the editor and buttons hidden until the script runs', () => {
     expect(page).toMatch(/<div[^>]*\bhidden\b[^>]*data-editor/);
     expect(page).toMatch(/<button[^>]*\bhidden\b[^>]*data-edit>Edit</);

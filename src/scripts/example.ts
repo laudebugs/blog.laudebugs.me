@@ -38,6 +38,18 @@ export function initExamples(root: ParentNode = document) {
       });
       edit.hidden = true;
       editor.focus();
+      if (note) {
+        note.textContent = 'loading types…';
+        editor.types.then(
+          () => {
+            note.textContent = 'types checked as you type';
+          },
+          (error: unknown) => {
+            console.error(error);
+            note.textContent = 'type checking unavailable';
+          },
+        );
+      }
     });
     run.addEventListener('click', async () => {
       run.disabled = true;
