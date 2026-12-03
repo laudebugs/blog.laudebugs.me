@@ -12,7 +12,7 @@ The delete command passes `--worker-name blog-laudebugs-me`, and a preview that 
 |---|---|---|
 | `tests/preview-cleanup.test.ts` | Fails | Passes |
 
-Pending: no real deletion has run. The first is the `cleanup` job when [#57](https://github.com/laudebugs/blog.laudebugs.me/pull/57) closes. The "not found" case is tested only with a stand-in for Wrangler.
+The first real deletion ran when [#57](https://github.com/laudebugs/blog.laudebugs.me/pull/57) closed on 2026-12-03: `Preview "pr-57" deleted successfully`. The "not found" case is tested only with a stand-in for Wrangler.
 
 ## Left for later
 

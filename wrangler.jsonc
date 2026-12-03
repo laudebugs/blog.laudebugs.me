@@ -3,7 +3,7 @@
   // Each deploy keeps blog.laudebugs.me attached to this Worker (docs/guides/migrate-to-cloudflare.md, step 8).
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "blog-laudebugs-me",
-  "compatibility_date": "2026-11-26",
+  "compatibility_date": "2026-11-25",
   "assets": {
     "directory": "./dist",
     // The old site had no trailing slash (/posts/2025/slug), and posts-index.json and the feed use that form,
