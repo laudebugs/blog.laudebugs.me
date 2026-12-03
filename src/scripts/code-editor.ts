@@ -31,10 +31,12 @@ const highlight = HighlightStyle.define([
 
 const theme = EditorView.theme({
   '&': { color: 'var(--ink)', backgroundColor: 'transparent', fontSize: '0.86rem' },
-  '&.cm-focused': { outline: '3px solid var(--accent)', outlineOffset: '-3px' },
+  // Outside the editor: an inset ring is painted over by the opaque gutter.
+  '&.cm-focused': { outline: '3px solid var(--accent)', outlineOffset: '0' },
   '.cm-scroller': { fontFamily: 'var(--font-code)', lineHeight: '1.65', minHeight: '190px', overflow: 'auto' },
   '.cm-content': { padding: '14px 0', caretColor: 'var(--ink)' },
-  '.cm-line': { padding: '0 18px 0 0' },
+  // The left padding keeps the caret at the start of a line clear of the gutter.
+  '.cm-line': { padding: '0 18px 0 2px' },
   '.cm-cursor': { borderLeftColor: 'var(--ink)' },
   // Opaque, because a long line scrolls underneath. The mix is the figure's own tint (example.css) over the article.
   '.cm-gutters': {
@@ -43,7 +45,7 @@ const theme = EditorView.theme({
     border: 'none',
   },
   // The gap before the code belongs to the gutter, so that it stays when a line is scrolled.
-  '.cm-lineNumbers .cm-gutterElement': { padding: '0 12px 0 18px', minWidth: '2.4em' },
+  '.cm-lineNumbers .cm-gutterElement': { padding: '0 10px 0 18px', minWidth: '2.4em' },
   '.cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground': {
     backgroundColor: 'var(--mark)',
   },
