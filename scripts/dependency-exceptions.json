@@ -1,4 +1,6 @@
 {
   "note": "A release under a week old is allowed only for a known vulnerability in the version it replaces. Key: name@version. Value: the reason and the date it was recorded.",
-  "exceptions": {}
+  "exceptions": {
+    "@laudebugs/codemirror-ts@0.11.0": "2026-12-03: the owner waived the rule for this release. It is the owner's own package and the update is not a security fix."
+  }
 }

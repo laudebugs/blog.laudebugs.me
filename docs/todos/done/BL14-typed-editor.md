@@ -85,7 +85,7 @@ make test
 
 ## Risks and open questions
 
-The release-age check fails until 2026-12-10 06:56 UTC (plan D7).
+0.11.0 was under a week old; the owner waived the release-age rule for it (plan D7).
 
 ## Definition of done
 
@@ -93,10 +93,10 @@ The release-age check fails until 2026-12-10 06:56 UTC (plan D7).
 - [x] Follows the applicable guidelines
 - [x] `/code-review` run per `AGENTS.md`; findings and fixes in commit messages
 - [x] `/writing-review` run on any prose
-- [ ] `make check` and `make test` green (the release-age check fails until 2026-12-10, plan D7)
+- [x] `make check` and `make test` green
 - [x] Moved `ongoing/` -> `done/` in the last work commit; plan updated; Implementation Record added
 
 ## Implementation record
 
-2026-12-03. Built as planned. Checked in headless Chrome on macOS, 900 and 390 pixels wide, light and dark. The package already treats every source as a module, so no compiler option was needed. Review added four things: the dev server prepares TypeScript at start, since the first Edit otherwise reloaded the page; a worker that fails to start is replaced at the next Edit; the figure's status is announced; and the test for "nothing before Edit" follows the page's script imports. Phones, Safari and Firefox are unchecked. The release-age check holds the merge until 2026-12-10 06:56 UTC.
+2026-12-03. Built as planned. Checked in headless Chrome on macOS, 900 and 390 pixels wide, light and dark. The package already treats every source as a module, so no compiler option was needed. Review added four things: the dev server prepares TypeScript at start, since the first Edit otherwise reloaded the page; a worker that fails to start is replaced at the next Edit; the figure's status is announced; and the test for "nothing before Edit" follows the page's script imports. Phones, Safari and Firefox are unchecked. The owner waived the release-age rule for 0.11.0 the same day (`scripts/dependency-exceptions.json`).
 
