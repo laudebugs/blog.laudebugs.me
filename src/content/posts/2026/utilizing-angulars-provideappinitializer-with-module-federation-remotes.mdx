@@ -26,7 +26,7 @@ These environments all have different environment variables such as api endpoint
 No secrets are stored in these environment files because they are all shipped to the client side.
 </Callout>
 
-We utilize NX for our micro-frontend setup which makes the setup easier to manage. The NX docs provides [very good documentation on getting started with NX, Angular and Module Federation.](https://nx.dev/docs/technologies/angular/guides/dynamic-module-federation-with-angular)
+We utilize NX for our micro-frontend setup which makes the setup easier to manage. Nx 24 has since removed its own Module Federation support; the [Module Federation documentation](https://module-federation.io/) covers the official plugins.
 
 During a deployment of our microfrontend to each of the environments, the pipeline swaps out the values in the compiled `environment.ts` file with the appropriate values for each of these environments.
 The microfrontend (in our case called `remote-app`) [exposes](https://module-federation.io/configure/exposes.html) two remotes in the `module-federation.config.ts` file: 
@@ -39,16 +39,21 @@ Think of a remote as a javascript file that contains a piece of code to be "fetc
 </Callout>
 
 
+<Callout type="info">
+Updated December 2026: Nx 24 removed Nx Module Federation, so this configuration now uses the official package. `library: { type: 'module' }` allows the hyphen in the name, and the `exposes` paths are relative to the bundler's context, here the workspace root. Moving an existing app takes more than this; [Nx's migration guide for Angular](https://nx.dev/docs/kb/migrate-angular-module-federation) replaces hyphens in container names with underscores, so its remote would load as `remote_app/...`.
+</Callout>
+
 ```ts twoslash
-import {ModuleFederationConfig} from '@nx/module-federation';
-// ---cut---
-const moduleFederationConfig: ModuleFederationConfig = {
+import { createModuleFederationConfig } from '@module-federation/enhanced';
+
+const moduleFederationConfig = createModuleFederationConfig({
   name: 'remote-app',
+  library: { type: 'module' },
   exposes: {
-    './remoteRoutes': 'apps/remote-app/src/app/routes.ts',
-    './environment': 'apps/remote-app/src/environments/environment.ts',
+    './remoteRoutes': './apps/remote-app/src/app/routes.ts',
+    './environment': './apps/remote-app/src/environments/environment.ts',
   },
-};
+});
 ```
 
 These remotes can then be fetched from the host application by using the `loadRemote` module federation function from `@module-federation/enhanced/runtime`. i.e.:
@@ -70,7 +75,7 @@ export class AppComponent {}
 export class HomeComponent {}
 // bootstrap.ts in the host application
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, type Routes } from '@angular/router';
 import { loadRemote } from '@module-federation/enhanced/runtime';
 
 // ---cut---
@@ -78,9 +83,8 @@ bootstrapApplication(AppComponent, {
   providers: [
     provideRouter([
       { path: '', component: HomeComponent },
-// @noErrors
       /* This loads the remote routes to the applications router such that going to /remoteUrl loads the routes from the microfrontend */
-      { path: 'remoteUrl', loadChildren: () => loadRemote('remote-app/remoteRoutes').then(m => m.remoteRoutes)} // [!code focus] 
+      { path: 'remoteUrl', loadChildren: () => loadRemote<{ remoteRoutes: Routes }>('remote-app/remoteRoutes').then(m => m!.remoteRoutes)} // [!code focus] 
     ]),
     // other providers...
   ]
@@ -120,6 +124,9 @@ If an async process is to be run, we can pass this function to be executed in th
 We would first need to modify how we pass in our environment variables and load them into a service. As well, we would need to define a function to run in the `provideAppInitializer` callback. For our example, we will name our function `initialize()` (but you can choose to call your function something different such as `init` or `setup`):
 
 ```ts twoslash
+import { Injectable } from '@angular/core';
+import { loadRemote } from '@module-federation/enhanced/runtime';
+// ---cut---
 @Injectable({providedIn: 'root'})
 export class AppEnvService {
   apiUrl: string = '';
@@ -132,9 +139,9 @@ export class AppEnvService {
     .then(({environment}) => {
       this.apiUrl = environment.apiUrl;
 // @noErrors
-      this.appInsightsUrl = envenvironment.appInsightsUrl;
+      this.appInsightsUrl = environment.appInsightsUrl;
 // @noErrors
-      this.cdnUrl = envenvironment.cdnUrl;
+      this.cdnUrl = environment.cdnUrl;
       return this;
     })
     .catch((error) => {
@@ -178,9 +185,9 @@ export class AppEnvService {
     .then(({environment}) => {
       this.apiUrl = environment.apiUrl;
 // @noErrors
-      this.appInsightsUrl = envenvironment.appInsightsUrl;
+      this.appInsightsUrl = environment.appInsightsUrl;
 // @noErrors
-      this.cdnUrl = envenvironment.cdnUrl;
+      this.cdnUrl = environment.cdnUrl;
       return this;
     })
     .catch((error) => {
@@ -190,9 +197,9 @@ export class AppEnvService {
   }
 }
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, type Routes } from '@angular/router';
 import { loadRemote } from '@module-federation/enhanced/runtime';
-import { provideAppInitializer } from '@angular/core'
+import { inject, provideAppInitializer } from '@angular/core'
 // ---cut---
 bootstrapApplication(AppComponent, {
   providers: [
@@ -201,7 +208,7 @@ bootstrapApplication(AppComponent, {
     provideRouter([
       { path: '', component: HomeComponent },
 // @noErrors
-      { path: 'remoteUrl', loadChildren: () => loadRemote('remote-app/remoteRoutes').then(m => m.routes)}
+      { path: 'remoteUrl', loadChildren: () => loadRemote<{ remoteRoutes: Routes }>('remote-app/remoteRoutes').then(m => m!.remoteRoutes)}
     ]),
     // other providers...
   ]
