@@ -7,8 +7,9 @@ import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirro
 import { javascript } from '@codemirror/lang-javascript';
 import { bracketMatching, HighlightStyle, indentOnInput, syntaxHighlighting } from '@codemirror/language';
 import { EditorState } from '@codemirror/state';
-import { drawSelection, EditorView, keymap, lineNumbers } from '@codemirror/view';
+import { drawSelection, EditorView, keymap, lineNumbers, tooltips } from '@codemirror/view';
 import { tags as t } from '@lezer/highlight';
+import { typeSupport } from './editor-types';
 
 /** The same --code-token-* colours as the code blocks, so editing does not change how the code looks. */
 const highlight = HighlightStyle.define([
@@ -50,11 +51,28 @@ const theme = EditorView.theme({
     backgroundColor: 'var(--mark)',
   },
   '.cm-matchingBracket': { backgroundColor: 'var(--mark)', outline: 'none' },
+  // Suggestions, hints and errors, in the page's colours: CodeMirror's own are made for a light page.
+  '.cm-tooltip': {
+    backgroundColor: 'var(--panel)',
+    color: 'var(--ink)',
+    border: '1px solid var(--tone-a)',
+    fontFamily: 'var(--font-code)',
+    fontSize: '0.8rem',
+    zIndex: '30',
+  },
+  '.cm-tooltip.cm-tooltip-autocomplete > ul': { fontFamily: 'var(--font-code)' },
+  '.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: 'var(--mark)', color: 'var(--ink)' },
+  // A long signature has to break somewhere on a narrow screen.
+  '.cm-completionInfo': { padding: '6px 10px', overflowWrap: 'anywhere' },
+  '.cm-tooltip-section:not(:first-child)': { borderTop: '1px solid var(--tone-a)' },
+  '.cm-ts-query': { color: 'var(--dim)', opacity: '1' },
 });
 
 export interface CodeEditor {
   value(): string;
   focus(): void;
+  /** Resolves when types can be checked; rejects if they cannot be. */
+  types: Promise<void>;
 }
 
 interface Options {
@@ -65,6 +83,7 @@ interface Options {
 }
 
 export function mountEditor(parent: HTMLElement, doc: string, { label, onChange, onEscape }: Options): CodeEditor {
+  const types = typeSupport();
   const view = new EditorView({
     parent,
     state: EditorState.create({
@@ -78,6 +97,9 @@ export function mountEditor(parent: HTMLElement, doc: string, { label, onChange,
         javascript({ typescript: true }),
         syntaxHighlighting(highlight),
         theme,
+        // On the body, so the frame around an example cannot cut a popup off.
+        tooltips({ parent: document.body }),
+        types.extension,
         keymap.of([
           {
             key: 'Escape',
@@ -97,5 +119,5 @@ export function mountEditor(parent: HTMLElement, doc: string, { label, onChange,
       ],
     }),
   });
-  return { value: () => view.state.doc.toString(), focus: () => view.focus() };
+  return { value: () => view.state.doc.toString(), focus: () => view.focus(), types: types.ready };
 }

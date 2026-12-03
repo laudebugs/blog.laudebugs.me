@@ -22,8 +22,8 @@ if (source === undefined) throw new Error(`Example: examples/${file} does not ex
 if (output === undefined) throw new Error(`Example: examples/${file.replace(/\.ts$/, '.out.txt')} (the recorded output) does not exist`);
 ---
 
-<figure class="live" data-example>
-  <figcaption class="cap"><span>{caption}</span><span class="hint" hidden data-note>runs in your browser</span></figcaption>
+<figure class="live" aria-label={caption} data-example>
+  <figcaption class="cap"><span>{caption}</span><span class="hint" role="status" hidden data-note>runs in your browser</span></figcaption>
   <div data-view><Code code={source.trimEnd()} lang="ts" theme={codeTheme} /></div>
   <textarea hidden aria-hidden="true" tabindex="-1" data-source>{source}</textarea>
   <div class="editor" hidden data-editor data-label={`Editable code for ${caption}`}></div>
