@@ -35,7 +35,7 @@ Measured 2026-12-03 on a prototype build, gzipped with `gzip -9`:
 - **D4. On:** suggestions with their documentation, signature help, go to definition within the example, error underlines, types on hover and `// ^?` comments. **Off:** auto imports, since the runner refuses imports.
 - **D5. Type checking never blocks.** Run works with errors showing. The figure says whether types are loading, checked or unavailable, and without them the editor works as it does today.
 - **D6. The site serves the library files** as `/assets/typescript-libs.json`, built from the installed TypeScript. No other host is asked.
-- **D7. The release-age rule applies to this package too.** 0.11.0 was published 2026-12-03 at 06:56 UTC, under a week before this work. The rule allows a newer release only for a known vulnerability ([ci-and-release](../agents/ci-and-release.md)); the owner waived it for this release the same day.
+- **D7. The release-age rule applies to this package too.** 0.11.0 was published 2026-12-03 at 06:56 UTC, under a week before this work. The rule allows a newer release only for a known vulnerability ([ci-and-release](../agents/ci-and-release.md)); the owner waived it for this release the same day. The update to 0.13.1 ([BL15](../todos/done/BL15-codemirror-ts-upgrade.md)), published at 15:33 UTC that day, has its own waiver.
 
 ## 5. Order of work
 

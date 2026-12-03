@@ -3,14 +3,14 @@
 | Field | Value |
 |---|---|
 | ID | `BL15` |
-| Status | `ongoing` |
+| Status | `done` |
 | Plan | [plan](../../plans/typed-editor.md), D7 |
 | Depends on | BL14 |
 | ADRs | None |
 | Branch | `build/bl15-codemirror-ts-upgrade` |
 | PR title | `build: update codemirror-ts to 0.13.1` |
 | Size | S (under 200 changed lines) |
-| PR | — |
+| PR | [#58](https://github.com/laudebugs/blog.laudebugs.me/pull/58) |
 
 ## Goal
 
@@ -32,14 +32,14 @@ The editable examples run on the current release of `@laudebugs/codemirror-ts`.
 | File | Change |
 |---|---|
 | `package.json`, `pnpm-lock.yaml` | (change) 0.13.1 |
-| `scripts/dependency-exceptions.json` | (change) the entry for this release, if the owner allows it |
+| `scripts/dependency-exceptions.json` | (change) this release's entry replaces the 0.11.0 one |
 | `docs/agents/ci-and-release.md`, `docs/plans/typed-editor.md` | (change) the version and the decision about its age |
 
 ## Steps
 
-- [ ] Update the pin and the lockfile.
-- [ ] Run the checks and tests; try the editor in a real browser.
-- [ ] Ask the owner about the release-age rule; record the answer.
+- [x] Update the pin and the lockfile.
+- [x] Run the checks and tests; try the editor in a real browser.
+- [x] Ask the owner about the release-age rule; record the answer.
 
 ## Edge cases (must be covered)
 
@@ -74,9 +74,15 @@ As in the target files.
 
 ## Definition of done
 
-- [ ] Claimed: first commit moved this file `ready/` -> `ongoing/`
-- [ ] Follows the applicable guidelines
+- [x] Claimed: first commit moved this file `ready/` -> `ongoing/`
+- [x] Follows the applicable guidelines
 - [ ] `/code-review` run per `AGENTS.md`; findings and fixes in commit messages
 - [ ] `/writing-review` run on any prose
-- [ ] `make check` and `make test` green
-- [ ] Moved `ongoing/` -> `done/` in the last work commit; plan updated; Implementation Record added
+- [x] `make check` and `make test` green
+- [x] Moved `ongoing/` -> `done/` in the last work commit; plan updated; Implementation Record added
+
+## Implementation Record
+
+2026-12-03. No source change was needed. Asked whether to waive the rule for 0.13.1 and merge, which deploys, the owner chose "Waive and merge". The exception for 0.11.0, no longer installed, is removed.
+
+Checked in headless Chrome against a local preview of the built post with the example: nothing of the editor loaded before Edit; the untouched example showed no errors; a wrong type was underlined and explained on hover; suggestions, signature help and a `// ^?` answer appeared; Escape closed them; Run printed the example's output; no page errors. Not checked: Safari, Firefox, phones.
