@@ -23,15 +23,15 @@ Measured 2026-12-03 on a prototype build, gzipped with `gzip -9`:
 
 | Download | Size | When |
 |---|---|---|
-| The worker, TypeScript included | 986 KB | A reader goes for Edit |
-| TypeScript's library files | 178 KB, of which `lib.webworker.d.ts` is 129 KB | The same |
+| The worker, TypeScript included | 986 KB | A reader presses Edit |
+| TypeScript's library files | 178 KB, of which `lib.webworker.d.ts` is 128 KB | The same |
 | The editor and what it imports | 169 KB, up from 147 KB | The same |
 
 ## 4. Decisions
 
 - **D1. One worker for the page, a document for each editor, one shared document registry.** Examples cannot import, so documents are not grouped.
 - **D2. Types describe the runner.** Libraries `es2022` and `webworker`, and every example treated as a module, which makes a top-level `await` valid and keeps an example's names from clashing with the worker's. A test checks every file in `examples/` this way. Declaring only `console` would save about 130 KB but report `setTimeout` and `fetch`, which work, as unknown (opinion: not worth it).
-- **D3. Nothing new downloads for a reader who does not go to edit.** The editor and TypeScript start when the pointer or focus reaches Edit. The package suggests starting when the page is idle; that would cost every reader of the post about 1.3 MB (opinion: too much for a feature most will not use).
+- **D3. Nothing new downloads until Edit is pressed.** The package suggests starting earlier, when the page is idle; that would cost every reader of the post about 1.3 MB (opinion: too much for a feature most will not use). Starting when the pointer or focus reaches Edit was rejected too: tabbing past it to Run would download as much, to save a moment.
 - **D4. On:** suggestions with their documentation, signature help, go to definition within the example, error underlines, types on hover and `// ^?` comments. **Off:** auto imports, since the runner refuses imports.
 - **D5. Type checking never blocks.** Run works with errors showing. The figure says whether types are loading, checked or unavailable, and without them the editor works as it does today.
 - **D6. The site serves the library files** as `/assets/typescript-libs.json`, built from the installed TypeScript. No other host is asked.
@@ -46,5 +46,6 @@ Measured 2026-12-03 on a prototype build, gzipped with `gzip -9`:
 ## 6. Risks and open questions
 
 - About 1.3 MB on first edit. On a slow connection the reader types for a while before suggestions arrive.
+- The checker and Run differ in two ways: an `export` checks cleanly but Run refuses it, and a top-level `return` runs but is reported as an error. Neither is in any example.
 - Phones, Safari and Firefox are unchecked; checks are made in Chrome.
 - The sandboxed `console` has only `log`, `info`, `warn` and `error`, but the types offer all of `console`.

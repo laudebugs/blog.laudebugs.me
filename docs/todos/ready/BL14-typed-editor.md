@@ -23,7 +23,7 @@ A reader editing a live example gets suggestions, signature help, hovers and typ
 
 ## Scope
 
-**In scope:** the dependency, the worker, the library file endpoint, the editor extensions and their colours, loading on intent, the figure's status text, tests.
+**In scope:** the dependency, the worker, the library file endpoint, the editor extensions and their colours, loading when Edit is pressed, the figure's status text, tests.
 
 **Out of scope:** imports in examples; types of packages; a browser test harness.
 
@@ -37,7 +37,7 @@ A reader editing a live example gets suggestions, signature help, hovers and typ
 | `src/pages/assets/typescript-libs.json.ts` | (new) serves them |
 | `src/scripts/types-worker.ts` | (new) the language service |
 | `src/scripts/editor-types.ts` | (new) one worker, a client per editor |
-| `src/scripts/code-editor.ts`, `src/scripts/example.ts` | (change) extensions, popup colours, loading on intent, status text |
+| `src/scripts/code-editor.ts`, `src/scripts/example.ts` | (change) extensions, popup colours, status text |
 | `tests/example-types.test.ts` | (new) every example checks cleanly; what the types allow and refuse |
 | `tests/examples.test.ts` | (change) the built page loads no TypeScript; the worker and library files are built |
 
@@ -46,7 +46,7 @@ A reader editing a live example gets suggestions, signature help, hovers and typ
 - [ ] Add the dependencies.
 - [ ] Write the shared options, the endpoint and the worker.
 - [ ] Add the extensions to the editor; style popups for both themes; attach them to `document.body` so the figure cannot clip them.
-- [ ] Start loading on `pointerenter` or `focus` of Edit; show the status in the figure.
+- [ ] Start the worker when Edit mounts the editor; show the status in the figure.
 - [ ] Tests, then browser checks.
 
 ## Edge cases (must be covered)
@@ -64,7 +64,7 @@ A reader editing a live example gets suggestions, signature help, hovers and typ
 ## Acceptance criteria
 
 - In Chrome: suggestions, an error underline, a hover, signature help and a `// ^?` answer on an edited example, in light and dark and at 390 pixels wide, with no page errors.
-- Before the pointer or focus reaches Edit, no editor, worker or library file is requested.
+- Until Edit is pressed, no editor, worker or library file is requested.
 
 ## Tests
 
