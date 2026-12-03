@@ -6,3 +6,4 @@ Each folder holds two files that link to each other. Copy from [TEMPLATE-detail.
 
 | Bug | Symptom | Cause | Fixed in |
 |---|---|---|---|
+| [line-numbers-over-code](line-numbers-over-code/detail.md) | Code shows through the line numbers of an edited example scrolled sideways | Transparent editor gutter | PR pending |

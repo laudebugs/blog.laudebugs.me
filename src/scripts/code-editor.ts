@@ -34,10 +34,16 @@ const theme = EditorView.theme({
   '&.cm-focused': { outline: '3px solid var(--accent)', outlineOffset: '-3px' },
   '.cm-scroller': { fontFamily: 'var(--font-code)', lineHeight: '1.65', minHeight: '190px', overflow: 'auto' },
   '.cm-content': { padding: '14px 0', caretColor: 'var(--ink)' },
-  '.cm-line': { padding: '0 18px 0 8px' },
+  '.cm-line': { padding: '0 18px 0 0' },
   '.cm-cursor': { borderLeftColor: 'var(--ink)' },
-  '.cm-gutters': { backgroundColor: 'transparent', color: 'var(--dim)', border: 'none' },
-  '.cm-lineNumbers .cm-gutterElement': { padding: '0 4px 0 18px', minWidth: '2.4em' },
+  // Opaque, because a long line scrolls underneath. The mix is the figure's own tint (example.css) over the article.
+  '.cm-gutters': {
+    backgroundColor: 'color-mix(in srgb, var(--tone-a) 55%, var(--panel))',
+    color: 'var(--dim)',
+    border: 'none',
+  },
+  // The gap before the code belongs to the gutter, so that it stays when a line is scrolled.
+  '.cm-lineNumbers .cm-gutterElement': { padding: '0 12px 0 18px', minWidth: '2.4em' },
   '.cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground': {
     backgroundColor: 'var(--mark)',
   },
