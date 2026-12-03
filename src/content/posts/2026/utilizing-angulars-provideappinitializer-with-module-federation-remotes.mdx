@@ -26,7 +26,7 @@ These environments all have different environment variables such as api endpoint
 No secrets are stored in these environment files because they are all shipped to the client side.
 </Callout>
 
-We utilize NX for our micro-frontend setup which makes the setup easier to manage. The NX docs provides [very good documentation on getting started with NX, Angular and Module Federation.](https://nx.dev/docs/technologies/angular/guides/dynamic-module-federation-with-angular)
+We utilize NX for our micro-frontend setup which makes the setup easier to manage. Nx 24 has since removed its own Module Federation support; the [Module Federation documentation](https://module-federation.io/) covers the official plugins.
 
 During a deployment of our microfrontend to each of the environments, the pipeline swaps out the values in the compiled `environment.ts` file with the appropriate values for each of these environments.
 The microfrontend (in our case called `remote-app`) [exposes](https://module-federation.io/configure/exposes.html) two remotes in the `module-federation.config.ts` file: 
@@ -40,7 +40,7 @@ Think of a remote as a javascript file that contains a piece of code to be "fetc
 
 
 <Callout type="info">
-Updated December 2026: Nx 24 removed `@nx/module-federation`, so this configuration now uses the official [Module Federation](https://module-federation.io/) package. Moving an existing app takes more than this change; see [Nx's migration guide for Angular](https://nx.dev/docs/kb/migrate-angular-module-federation), which also writes container names with underscores (`remote_app`).
+Updated December 2026: Nx 24 removed Nx Module Federation, so this configuration now uses the official package. `library: { type: 'module' }` allows the hyphen in the name, and the `exposes` paths are relative to the bundler's context, here the workspace root. Moving an existing app takes more than this; [Nx's migration guide for Angular](https://nx.dev/docs/kb/migrate-angular-module-federation) replaces hyphens in container names with underscores, so its remote would load as `remote_app/...`.
 </Callout>
 
 ```ts twoslash
@@ -48,9 +48,10 @@ import { createModuleFederationConfig } from '@module-federation/enhanced';
 
 const moduleFederationConfig = createModuleFederationConfig({
   name: 'remote-app',
+  library: { type: 'module' },
   exposes: {
-    './remoteRoutes': 'apps/remote-app/src/app/routes.ts',
-    './environment': 'apps/remote-app/src/environments/environment.ts',
+    './remoteRoutes': './apps/remote-app/src/app/routes.ts',
+    './environment': './apps/remote-app/src/environments/environment.ts',
   },
 });
 ```
