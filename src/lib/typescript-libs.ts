@@ -1,4 +1,5 @@
-// Reads TypeScript's library files from the installed package. For the build and tests: the browser cannot.
+// Reads TypeScript's library files from the installed package, for the build and tests; a browser cannot read them from
+// node_modules.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';

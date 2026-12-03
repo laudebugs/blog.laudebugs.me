@@ -5,7 +5,7 @@
 - **Baseline:** `main` at `35cf44e`, inspected 2026-12-03
 - **Asked for by:** the owner
 - **Builds on:** [astro-rebuild](astro-rebuild.md), BL6 (live examples)
-- **Todos:** [BL14](../todos/ongoing/BL14-typed-editor.md)
+- **Todos:** [BL14](../todos/done/BL14-typed-editor.md)
 
 ## 1. Goal
 

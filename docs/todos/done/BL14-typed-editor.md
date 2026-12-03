@@ -3,14 +3,14 @@
 | Field | Value |
 |---|---|
 | ID | `BL14` |
-| Status | `ongoing` |
+| Status | `done` |
 | Plan | [plan](../../plans/typed-editor.md), D1 to D7 |
 | Depends on | BL6 |
 | ADRs | None |
 | Branch | `feat/bl14-typed-editor` |
 | PR title | `feat: check types as a reader edits an example` |
 | Size | M |
-| PR | — |
+| PR | [#52](https://github.com/laudebugs/blog.laudebugs.me/pull/52) |
 
 ## Goal
 
@@ -32,22 +32,24 @@ A reader editing a live example gets suggestions, signature help, hovers and typ
 | File | Change |
 |---|---|
 | `package.json`, `pnpm-lock.yaml` | (change) `@laudebugs/codemirror-ts` 0.11.0, `@codemirror/autocomplete` 6.20.4, `@codemirror/lint` 6.9.8, pinned |
-| `src/lib/example-types.ts` | (new) libraries, compiler options and the address of the library files, shared by worker, build and test |
+| `src/lib/example-types.ts` | (new) the libraries and the address of the library files, shared by worker, build and test |
 | `src/lib/typescript-libs.ts` | (new) reads the library files from the installed TypeScript |
 | `src/pages/assets/typescript-libs.json.ts` | (new) serves them |
 | `src/scripts/types-worker.ts` | (new) the language service |
 | `src/scripts/editor-types.ts` | (new) one worker, a client per editor |
 | `src/scripts/code-editor.ts`, `src/scripts/example.ts` | (change) extensions, popup colours, status text |
+| `src/components/Example.astro` | (change) the status is announced |
+| `astro.config.mjs` | (change) the dev server prepares TypeScript at start |
 | `tests/example-types.test.ts` | (new) every example checks cleanly; what the types allow and refuse |
 | `tests/examples.test.ts` | (change) the built page loads no TypeScript; the worker and library files are built |
 
 ## Steps
 
-- [ ] Add the dependencies.
-- [ ] Write the shared options, the endpoint and the worker.
-- [ ] Add the extensions to the editor; style popups for both themes; attach them to `document.body` so the figure cannot clip them.
-- [ ] Start the worker when Edit mounts the editor; show the status in the figure.
-- [ ] Tests, then browser checks.
+- [x] Add the dependencies.
+- [x] Write the shared options, the endpoint and the worker.
+- [x] Add the extensions to the editor; style popups for both themes; attach them to `document.body` so the figure cannot clip them.
+- [x] Start the worker when Edit mounts the editor; show the status in the figure.
+- [x] Tests, then browser checks.
 
 ## Edge cases (must be covered)
 
@@ -88,8 +90,13 @@ The release-age check fails until 2026-12-10 06:56 UTC (plan D7).
 ## Definition of done
 
 - [x] Claimed: first commit moved this file `ready/` -> `ongoing/`
-- [ ] Follows the applicable guidelines
-- [ ] `/code-review` run per `AGENTS.md`; findings and fixes in commit messages
-- [ ] `/writing-review` run on any prose
-- [ ] `make check` and `make test` green
-- [ ] Moved `ongoing/` -> `done/` in the last work commit; plan updated; Implementation Record added
+- [x] Follows the applicable guidelines
+- [x] `/code-review` run per `AGENTS.md`; findings and fixes in commit messages
+- [x] `/writing-review` run on any prose
+- [ ] `make check` and `make test` green (the release-age check fails until 2026-12-10, plan D7)
+- [x] Moved `ongoing/` -> `done/` in the last work commit; plan updated; Implementation Record added
+
+## Implementation record
+
+2026-12-03. Built as planned. Checked in headless Chrome on macOS, 900 and 390 pixels wide, light and dark. The package already treats every source as a module, so no compiler option was needed. Review added four things: the dev server prepares TypeScript at start, since the first Edit otherwise reloaded the page; a worker that fails to start is replaced at the next Edit; the figure's status is announced; and the test for "nothing before Edit" follows the page's script imports. Phones, Safari and Firefox are unchecked. The release-age check holds the merge until 2026-12-10 06:56 UTC.
+

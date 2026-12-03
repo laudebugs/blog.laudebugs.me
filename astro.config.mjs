@@ -17,6 +17,10 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
+  // Only the editor's worker imports these. Found when Edit is first pressed, they would make `astro dev` reload the page.
+  vite: {
+    optimizeDeps: { include: ['typescript', '@laudebugs/codemirror-ts', '@laudebugs/codemirror-ts/codemirror'] },
+  },
   integrations: [mdx(), react(), sitemap()],
   markdown: {
     // Astro 7's default processor runs no remark or rehype plugins, so the posts use `unified()`.

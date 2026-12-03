@@ -44,16 +44,34 @@ describe('the built post', () => {
     expect(page).toMatch(/data-out[^>]*>before: undefined\nafter: 12</);
   });
 
+  // The HTML never names a lazy chunk, so what the page's scripts import outright is followed instead.
+  const loaded = () => {
+    const site = inject('siteDir');
+    const found = new Map<string, string>();
+    const queue = [...page.matchAll(/src="\/_astro\/([^"]+\.js)"/g)].map((match) => match[1] as string);
+    for (const name of queue) {
+      if (found.has(name)) continue;
+      const code = readFileSync(join(site, '_astro', name), 'utf8');
+      found.set(name, code);
+      for (const match of code.matchAll(/(?:\bfrom|\bimport)\s*["'`]\.\/([^"'`]+\.js)["'`]/g))
+        queue.push(match[1] as string);
+    }
+    return found;
+  };
+  const built = (prefix: string) =>
+    readdirSync(join(inject('siteDir'), '_astro')).some((name) => name.startsWith(prefix));
+
   it('does not load the editor with the page: it is fetched when Edit is pressed', () => {
     expect(page).not.toMatch(/codemirror|code-editor/i);
-    expect(readdirSync(join(inject('siteDir'), '_astro')).some((name) => name.startsWith('code-editor.'))).toBe(true);
+    expect(loaded().size).toBeGreaterThan(0);
+    for (const name of loaded().keys()) expect(name).not.toMatch(/^code-editor\./);
+    expect(built('code-editor.')).toBe(true);
   });
 
-  it('ships TypeScript and its library files apart from the page, for the editor to fetch', () => {
-    expect(page).not.toMatch(/types-worker|typescript-libs/);
-    const site = inject('siteDir');
-    expect(readdirSync(join(site, '_astro')).some((name) => name.startsWith('types-worker'))).toBe(true);
-    const libs = JSON.parse(readFileSync(join(site, 'assets/typescript-libs.json'), 'utf8'));
+  it('starts TypeScript only from the editor, with its library files served apart', () => {
+    for (const code of loaded().values()) expect(code).not.toMatch(/types-worker|typescript-libs/);
+    expect(built('types-worker')).toBe(true);
+    const libs = JSON.parse(readFileSync(join(inject('siteDir'), 'assets/typescript-libs.json'), 'utf8'));
     expect(Object.keys(libs)).toEqual(expect.arrayContaining(['lib.es5.d.ts', 'lib.webworker.d.ts']));
   });
 

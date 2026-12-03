@@ -71,7 +71,7 @@ const theme = EditorView.theme({
 export interface CodeEditor {
   value(): string;
   focus(): void;
-  /** Resolves when types are checked; rejects if they cannot be. */
+  /** Resolves when types can be checked; rejects if they cannot be. */
   types: Promise<void>;
 }
 

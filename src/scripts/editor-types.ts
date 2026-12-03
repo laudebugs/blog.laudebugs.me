@@ -12,12 +12,22 @@ export interface TypeSupport {
   ready: Promise<void>;
 }
 
+/** Starts the worker. One that cannot start is ended, so that the next editor tries again with a new one. */
+function startWorker(): WorkerClient {
+  const worker = new Worker(new URL('./types-worker.ts', import.meta.url), { type: 'module' });
+  const client = connect(worker);
+  client.ready.catch(() => {
+    client.dispose();
+    worker.terminate();
+    if (first === client) first = undefined;
+  });
+  return client;
+}
+
 /** Called as an editor is made, so TypeScript, a large download, starts only for a reader who edits. */
 export function typeSupport(): TypeSupport {
   // The client that `connect` returned is the first editor's; each later one opens its own.
-  const client = first
-    ? first.open()
-    : connect(new Worker(new URL('./types-worker.ts', import.meta.url), { type: 'module' }));
+  const client = first ? first.open() : startWorker();
   first ??= client;
   return { extension: typescript(client, { twoslash: true }), ready: client.ready };
 }

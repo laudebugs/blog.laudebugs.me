@@ -3,14 +3,13 @@ import { join } from 'node:path';
 import { createTypeService, type TypeService } from '@laudebugs/codemirror-ts';
 import ts from 'typescript';
 import { afterAll, describe, expect, it } from 'vitest';
-import { exampleCompilerOptions } from '../src/lib/example-types';
 import { readExampleLibs } from '../src/lib/typescript-libs';
 
 const libs = readExampleLibs();
 const registry = ts.createDocumentRegistry(true);
 const services: TypeService[] = [];
 const checked = (source: string) => {
-  const service = createTypeService({ ts, libs, registry, compilerOptions: exampleCompilerOptions(ts) });
+  const service = createTypeService({ ts, libs, registry });
   services.push(service);
   service.update(source);
   return service;
