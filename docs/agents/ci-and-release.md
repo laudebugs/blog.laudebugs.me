@@ -27,7 +27,7 @@ Workflow files can be pushed only with a GitHub token that has the `workflow` sc
 ## Dependencies
 
 - **Exact pins, at least a week old.** `.npmrc` sets `save-exact`; `scripts/check-deps.mjs` (part of `make check-code`) fails on a range or a tag such as `latest`, and, when the npm registry is reachable, on a pinned version published less than 7 days ago. A newer release is allowed only for a known vulnerability, with an entry in `scripts/dependency-exceptions.json` (name@version, reason, date). If the registry cannot be reached the age check is skipped with a warning.
-- **Owner waiver (recorded 2026-12-03):** the owner waived the age rule for `@laudebugs/codemirror-ts@0.11.0`, their own package, on the day it was published. It covers that release only; the rule above is unchanged.
+- **Owner waivers (recorded 2026-12-03):** the owner waived the age rule for two releases of their own package, `@laudebugs/codemirror-ts` 0.11.0 and later 0.13.1, each on the day it was published. Each covers that release only; the rule above is unchanged.
 - **Transitive fixes** go in `pnpm.overrides` in `package.json`, each pinned to one release and limited to the vulnerable range.
 - **Audit state (recorded 2026-12-03):** `pnpm audit` reports nothing. Most of the earlier advisories came through the Module Federation dev dependencies, which exist only so twoslash can type-check one post. Nx 24 removed Nx Module Federation; `@nx/module-federation` and the `nx` it needed are gone; the post imports from `@module-federation/enhanced`. The `terser` and `ws` overrides remain.
 - Biome and Vitest were first set to their newest releases and moved back when the check found them under a week old.

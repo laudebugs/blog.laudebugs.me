@@ -43,8 +43,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@laudebugs/codemirror-ts':
-        specifier: 0.11.0
-        version: 0.11.0(@codemirror/autocomplete@6.20.4)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)(typescript@6.0.3)
+        specifier: 0.13.1
+        version: 0.13.1(@codemirror/autocomplete@6.20.4)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)(typescript@6.0.3)
       '@lezer/highlight':
         specifier: 1.2.5
         version: 1.2.5
@@ -970,8 +970,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@laudebugs/codemirror-ts@0.11.0':
-    resolution: {integrity: sha512-PtTFW/W71KSNMiqvOM6Qr3XKjfOuyzgOijp1lxnG+bPnvquP1Oto3PuSqmguZcmsdD8q8IwgU+JZh4fWmJDlNQ==}
+  '@laudebugs/codemirror-ts@0.13.1':
+    resolution: {integrity: sha512-0K/vmU9SD6YQ/VxBaWsV107d05I4QdyqZQI8yRB1ed0nI8bdP4PeKgJwO+OEqh54cwxwwfdKhJI7LI9X4MFGyQ==}
     peerDependencies:
       '@codemirror/autocomplete': ^6.20.0
       '@codemirror/lint': ^6.0.0
@@ -4537,7 +4537,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@laudebugs/codemirror-ts@0.11.0(@codemirror/autocomplete@6.20.4)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)(typescript@6.0.3)':
+  '@laudebugs/codemirror-ts@0.13.1(@codemirror/autocomplete@6.20.4)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)(typescript@6.0.3)':
     dependencies:
       '@codemirror/autocomplete': 6.20.4
       '@codemirror/lint': 6.9.8

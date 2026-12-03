@@ -5,7 +5,7 @@
 - **Baseline:** `main` at `35cf44e`, inspected 2026-12-03
 - **Asked for by:** the owner
 - **Builds on:** [astro-rebuild](astro-rebuild.md), BL6 (live examples)
-- **Todos:** [BL14](../todos/done/BL14-typed-editor.md)
+- **Todos:** [BL14](../todos/done/BL14-typed-editor.md), [BL15](../todos/done/BL15-codemirror-ts-upgrade.md)
 
 ## 1. Goal
 
@@ -17,7 +17,7 @@ As of 2026-12-03. `src/components/Example.astro` shows a tested file from `examp
 
 ## 3. What is used
 
-[`@laudebugs/codemirror-ts`](https://github.com/laudebugs/laudebugs/tree/main/packages/codemirror-ts) 0.11.0 (MIT), the owner's package: a TypeScript language service in a web worker, with CodeMirror extensions. It needs `@codemirror/autocomplete` (MIT) and `@codemirror/lint` (MIT). The blog already depends on TypeScript 6.0.3, which it supports.
+[`@laudebugs/codemirror-ts`](https://github.com/laudebugs/laudebugs/tree/main/packages/codemirror-ts) 0.13.1 (MIT; 0.11.0 until BL15), the owner's package: a TypeScript language service in a web worker, with CodeMirror extensions. It needs `@codemirror/autocomplete` (MIT) and `@codemirror/lint` (MIT). The blog already depends on TypeScript 6.0.3, which it supports.
 
 Measured 2026-12-03 on a prototype build, gzipped with `gzip -9`:
 
@@ -35,13 +35,14 @@ Measured 2026-12-03 on a prototype build, gzipped with `gzip -9`:
 - **D4. On:** suggestions with their documentation, signature help, go to definition within the example, error underlines, types on hover and `// ^?` comments. **Off:** auto imports, since the runner refuses imports.
 - **D5. Type checking never blocks.** Run works with errors showing. The figure says whether types are loading, checked or unavailable, and without them the editor works as it does today.
 - **D6. The site serves the library files** as `/assets/typescript-libs.json`, built from the installed TypeScript. No other host is asked.
-- **D7. The release-age rule applies to this package too.** 0.11.0 was published 2026-12-03 at 06:56 UTC, under a week before this work. The rule allows a newer release only for a known vulnerability ([ci-and-release](../agents/ci-and-release.md)); the owner waived it for this release the same day.
+- **D7. The release-age rule applies to this package too.** 0.11.0 was published 2026-12-03 at 06:56 UTC, under a week before this work. The rule allows a newer release only for a known vulnerability ([ci-and-release](../agents/ci-and-release.md)); the owner waived it for this release the same day. The owner also waived it for 0.13.1, published at 15:33 UTC that day ([BL15](../todos/done/BL15-codemirror-ts-upgrade.md)).
 
 ## 5. Order of work
 
 | Todo | What | Depends on |
 |---|---|---|
 | BL14 | The typed editor | BL6 |
+| BL15 | The package at 0.13.1 | BL14 |
 
 ## 6. Risks and open questions
 
@@ -53,3 +54,5 @@ Measured 2026-12-03 on a prototype build, gzipped with `gzip -9`:
 ## Outcome
 
 2026-12-03. BL14 built the typed editor as planned ([record](../todos/done/BL14-typed-editor.md)). Phones, Safari and Firefox are unchecked.
+
+2026-12-03. BL15 moved to 0.13.1 with no source change.
