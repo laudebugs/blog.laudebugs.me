@@ -11,3 +11,4 @@ A plan is the design: what we build and why, the current state, the decisions, a
 | Plan | Status |
 |---|---|
 | [astro-rebuild.md](astro-rebuild.md) | In progress |
+| [typed-editor.md](typed-editor.md) | In progress |
