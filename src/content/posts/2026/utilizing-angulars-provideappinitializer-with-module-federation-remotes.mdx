@@ -75,7 +75,7 @@ export class AppComponent {}
 export class HomeComponent {}
 // bootstrap.ts in the host application
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, type Routes } from '@angular/router';
 import { loadRemote } from '@module-federation/enhanced/runtime';
 
 // ---cut---
@@ -83,9 +83,8 @@ bootstrapApplication(AppComponent, {
   providers: [
     provideRouter([
       { path: '', component: HomeComponent },
-// @noErrors
       /* This loads the remote routes to the applications router such that going to /remoteUrl loads the routes from the microfrontend */
-      { path: 'remoteUrl', loadChildren: () => loadRemote('remote-app/remoteRoutes').then(m => m.remoteRoutes)} // [!code focus] 
+      { path: 'remoteUrl', loadChildren: () => loadRemote<{ remoteRoutes: Routes }>('remote-app/remoteRoutes').then(m => m!.remoteRoutes)} // [!code focus] 
     ]),
     // other providers...
   ]
@@ -125,6 +124,9 @@ If an async process is to be run, we can pass this function to be executed in th
 We would first need to modify how we pass in our environment variables and load them into a service. As well, we would need to define a function to run in the `provideAppInitializer` callback. For our example, we will name our function `initialize()` (but you can choose to call your function something different such as `init` or `setup`):
 
 ```ts twoslash
+import { Injectable } from '@angular/core';
+import { loadRemote } from '@module-federation/enhanced/runtime';
+// ---cut---
 @Injectable({providedIn: 'root'})
 export class AppEnvService {
   apiUrl: string = '';
@@ -195,9 +197,9 @@ export class AppEnvService {
   }
 }
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, type Routes } from '@angular/router';
 import { loadRemote } from '@module-federation/enhanced/runtime';
-import { provideAppInitializer } from '@angular/core'
+import { inject, provideAppInitializer } from '@angular/core'
 // ---cut---
 bootstrapApplication(AppComponent, {
   providers: [
@@ -206,7 +208,7 @@ bootstrapApplication(AppComponent, {
     provideRouter([
       { path: '', component: HomeComponent },
 // @noErrors
-      { path: 'remoteUrl', loadChildren: () => loadRemote('remote-app/remoteRoutes').then(m => m.remoteRoutes)}
+      { path: 'remoteUrl', loadChildren: () => loadRemote<{ remoteRoutes: Routes }>('remote-app/remoteRoutes').then(m => m!.remoteRoutes)}
     ]),
     // other providers...
   ]
