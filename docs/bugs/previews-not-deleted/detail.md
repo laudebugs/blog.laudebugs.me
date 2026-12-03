@@ -8,11 +8,11 @@ The `cleanup` job of the Preview workflow failed with `Required Worker name miss
 
 ## How to reproduce
 
-Close or merge any pull request from a branch of this repository.
+Close or merge a pull request from a branch of this repository, as someone other than Dependabot (the job is skipped for it).
 
 ## Measurements
 
-Of the 40 newest Preview runs on 2026-12-03, every one whose `cleanup` job ran had failed, the oldest on 2026-11-26. One log was read (pull request 54); the others were not.
+Of the 40 newest Preview runs on 2026-12-03, all 11 whose `cleanup` job ran had failed, the oldest on 2026-11-26. Nine failed with the error above. The other two (Dependabot pull requests 34 and 35, 2026-11-28) failed for a missing `CLOUDFLARE_API_TOKEN`.
 
 ## Cause
 

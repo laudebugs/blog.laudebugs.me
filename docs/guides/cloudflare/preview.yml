@@ -83,7 +83,14 @@ jobs:
     steps:
       - uses: actions/setup-node@v7.1.0
         with: { node-version: 22 }
-      - run: npx --yes wrangler@4.165.0 preview delete --worker-name blog-laudebugs-me --name "pr-${PR}" --skip-confirmation
+      # Nothing was made if the preview never ran, so "not found" (code 10025) is not a failure.
+      - run: |
+          if output="$(npx --yes wrangler@4.165.0 preview delete --worker-name blog-laudebugs-me --name "pr-${PR}" --skip-confirmation 2>&1)"; then
+            printf '%s\n' "$output"
+          else
+            printf '%s\n' "$output"
+            printf '%s' "$output" | grep -q 'code: 10025'
+          fi
         env:
           PR: ${{ github.event.pull_request.number }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
