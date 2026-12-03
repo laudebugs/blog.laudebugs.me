@@ -19,7 +19,7 @@ The editable examples run on the current release of `@laudebugs/codemirror-ts`.
 ## Context
 
 - [The plan](../../plans/typed-editor.md): how the editor uses the package, and the release-age rule (D7).
-- 0.12.0 and 0.13.0 add files at paths and links; 0.13.1 changes the README.
+- 0.12.0 lets a source import files supplied at relative paths, and `serve` no longer gives a new service an empty source. 0.13.0 adds a `links` option and always turns `preserveSymlinks` off. 0.13.1 changes only the README. The blog supplies no files or links.
 
 ## Scope
 
@@ -70,14 +70,14 @@ As in the target files.
 
 ## Risks and open questions
 
-0.13.1 is under a week old. The rule allows that only for a known vulnerability or by the owner's waiver.
+0.13.1 is under a week old. The rule allows that only for a known vulnerability, so this release needs the owner's waiver.
 
 ## Definition of done
 
-- [x] Claimed: first commit moved this file `ready/` -> `ongoing/`
+- [x] Claimed: first commit added this file to `ongoing/`
 - [x] Follows the applicable guidelines
-- [ ] `/code-review` run per `AGENTS.md`; findings and fixes in commit messages
-- [ ] `/writing-review` run on any prose
+- [x] `/code-review` run per `AGENTS.md`; findings and fixes in commit messages
+- [x] `/writing-review` run on any prose
 - [x] `make check` and `make test` green
 - [x] Moved `ongoing/` -> `done/` in the last work commit; plan updated; Implementation Record added
 
@@ -85,4 +85,4 @@ As in the target files.
 
 2026-12-03. No source change was needed. Asked whether to waive the rule for 0.13.1 and merge, which deploys, the owner chose "Waive and merge". The exception for 0.11.0, no longer installed, is removed.
 
-Checked in headless Chrome against a local preview of the built post with the example: nothing of the editor loaded before Edit; the untouched example showed no errors; a wrong type was underlined and explained on hover; suggestions, signature help and a `// ^?` answer appeared; Escape closed them; Run printed the example's output; no page errors. Not checked: Safari, Firefox, phones.
+Checked in headless Chrome against a local preview of the built post with the example: nothing of the editor loaded before Edit; the untouched example showed no errors; a wrong type was underlined and explained on hover; suggestions, signature help and a `// ^?` answer appeared; Escape closed them; F12 on a name selected its definition; Run, with the type error still showing, printed the example's output; no page errors. The error was also looked at in the dark theme, and the suggestions in a 390 px wide window. Not checked: Safari, Firefox, real phones.
