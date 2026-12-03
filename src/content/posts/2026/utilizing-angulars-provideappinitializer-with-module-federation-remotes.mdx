@@ -39,16 +39,20 @@ Think of a remote as a javascript file that contains a piece of code to be "fetc
 </Callout>
 
 
+<Callout type="info">
+Updated December 2026: Nx 24 removed `@nx/module-federation`, so this configuration now uses the official [Module Federation](https://module-federation.io/) package. Moving an existing app takes more than this change; see [Nx's migration guide for Angular](https://nx.dev/docs/kb/migrate-angular-module-federation), which also writes container names with underscores (`remote_app`).
+</Callout>
+
 ```ts twoslash
-import {ModuleFederationConfig} from '@nx/module-federation';
-// ---cut---
-const moduleFederationConfig: ModuleFederationConfig = {
+import { createModuleFederationConfig } from '@module-federation/enhanced';
+
+const moduleFederationConfig = createModuleFederationConfig({
   name: 'remote-app',
   exposes: {
     './remoteRoutes': 'apps/remote-app/src/app/routes.ts',
     './environment': 'apps/remote-app/src/environments/environment.ts',
   },
-};
+});
 ```
 
 These remotes can then be fetched from the host application by using the `loadRemote` module federation function from `@module-federation/enhanced/runtime`. i.e.:
