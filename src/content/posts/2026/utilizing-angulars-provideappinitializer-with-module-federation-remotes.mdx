@@ -137,9 +137,9 @@ export class AppEnvService {
     .then(({environment}) => {
       this.apiUrl = environment.apiUrl;
 // @noErrors
-      this.appInsightsUrl = envenvironment.appInsightsUrl;
+      this.appInsightsUrl = environment.appInsightsUrl;
 // @noErrors
-      this.cdnUrl = envenvironment.cdnUrl;
+      this.cdnUrl = environment.cdnUrl;
       return this;
     })
     .catch((error) => {
@@ -183,9 +183,9 @@ export class AppEnvService {
     .then(({environment}) => {
       this.apiUrl = environment.apiUrl;
 // @noErrors
-      this.appInsightsUrl = envenvironment.appInsightsUrl;
+      this.appInsightsUrl = environment.appInsightsUrl;
 // @noErrors
-      this.cdnUrl = envenvironment.cdnUrl;
+      this.cdnUrl = environment.cdnUrl;
       return this;
     })
     .catch((error) => {
@@ -206,7 +206,7 @@ bootstrapApplication(AppComponent, {
     provideRouter([
       { path: '', component: HomeComponent },
 // @noErrors
-      { path: 'remoteUrl', loadChildren: () => loadRemote('remote-app/remoteRoutes').then(m => m.routes)}
+      { path: 'remoteUrl', loadChildren: () => loadRemote('remote-app/remoteRoutes').then(m => m.remoteRoutes)}
     ]),
     // other providers...
   ]
