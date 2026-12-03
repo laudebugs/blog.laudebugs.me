@@ -63,7 +63,8 @@ describe('the built post', () => {
 
   it('does not load the editor with the page: it is fetched when Edit is pressed', () => {
     expect(page).not.toMatch(/codemirror|code-editor/i);
-    expect(loaded().size).toBeGreaterThan(0);
+    // The examples' own script is among those followed, or the rest would prove nothing.
+    expect([...loaded().keys()].some((name) => name.startsWith('Example.astro'))).toBe(true);
     for (const name of loaded().keys()) expect(name).not.toMatch(/^code-editor\./);
     expect(built('code-editor.')).toBe(true);
   });

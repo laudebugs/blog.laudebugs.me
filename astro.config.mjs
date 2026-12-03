@@ -17,7 +17,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
-  // Only the editor's worker imports these. Found when Edit is first pressed, they would make `astro dev` reload the page.
+  // Only the lazily loaded editor and its worker import these. Found when Edit is first pressed, they would make
+  // `astro dev` reload the page.
   vite: {
     optimizeDeps: { include: ['typescript', '@laudebugs/codemirror-ts', '@laudebugs/codemirror-ts/codemirror'] },
   },
