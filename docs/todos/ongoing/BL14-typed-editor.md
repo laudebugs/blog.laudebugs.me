@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | ID | `BL14` |
-| Status | `ready` |
+| Status | `ongoing` |
 | Plan | [plan](../../plans/typed-editor.md), D1 to D7 |
 | Depends on | BL6 |
 | ADRs | None |
@@ -87,7 +87,7 @@ The release-age check fails until 2026-12-10 06:56 UTC (plan D7).
 
 ## Definition of done
 
-- [ ] Claimed: first commit moved this file `ready/` -> `ongoing/`
+- [x] Claimed: first commit moved this file `ready/` -> `ongoing/`
 - [ ] Follows the applicable guidelines
 - [ ] `/code-review` run per `AGENTS.md`; findings and fixes in commit messages
 - [ ] `/writing-review` run on any prose
