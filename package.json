@@ -43,13 +43,14 @@
     "@fontsource/dm-mono": "5.3.0",
     "@fontsource/karla": "5.3.0",
     "@fontsource/lora": "5.3.0",
-    "@module-federation/enhanced": "0.22.1",
-    "@nx/module-federation": "22.4.0",
+    "@module-federation/enhanced": "2.9.4",
+    "@nx/module-federation": "24.0.7",
     "@shikijs/transformers": "4.6.0",
     "@shikijs/twoslash": "4.6.0",
     "@types/node": "20.19.10",
     "@types/react-dom": "19.3.0",
     "astro": "7.4.13",
+    "nx": "24.0.7",
     "pagefind": "1.6.0",
     "remark-directive": "4.0.0",
     "rxjs": "7.8.2",
@@ -67,7 +68,9 @@
     "overrides": {
       "mdast-util-to-hast@>=13.0.0 <13.2.1": "13.2.2",
       "yaml@>=2.0.0 <2.8.3": "2.9.1",
-      "source-map-js@<1.2.2": "1.2.4"
+      "source-map-js@<1.2.2": "1.2.4",
+      "terser@>=5.0.0 <5.51.3": "5.51.4",
+      "ws@>=8.0.0 <8.23.0": "8.23.0"
     }
   }
 }
