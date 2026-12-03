@@ -7,3 +7,4 @@ Each folder holds a short `README.md` listing its files, and two files that link
 | Bug | Symptom | Cause | Fixed in |
 |---|---|---|---|
 | [line-numbers-over-code](line-numbers-over-code/detail.md) | Code shows through the line numbers of an edited example scrolled sideways | Transparent editor gutter | [#50](https://github.com/laudebugs/blog.laudebugs.me/pull/50) |
+| [local-wrangler-dev-rejects-config](local-wrangler-dev-rejects-config/detail.md) | `wrangler dev` fails at start | `compatibility_date` newer than the locked runtime | This PR |
