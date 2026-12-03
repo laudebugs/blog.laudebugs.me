@@ -8,7 +8,7 @@ Resolution: [resolution.md](resolution.md)
 
 ## How to reproduce
 
-On `main` on 2026-12-03: `pnpm install`, `pnpm build`, `pnpm exec wrangler dev`.
+On `main` at `747bb74`, macOS, 2026-12-03: `pnpm install`, `pnpm build`, `pnpm exec wrangler dev`.
 
 ## Measurements
 
