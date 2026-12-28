@@ -2,10 +2,10 @@
 
 The `.woff2` files in this folder are **not in git**. `scripts/fetch-fonts.mjs` downloads them from Fontshare when you run `pnpm dev`, `pnpm build` or `pnpm test`, checks each against a pinned SHA-256 hash, and writes them here unchanged.
 
-| File | Family | Where it is used |
-|---|---|---|
-| `sentient-200.woff2`, `sentient-200-italic.woff2` | Sentient ExtraLight and its italic | Titles, headings and the brand |
-| `general-sans-400.woff2`, `general-sans-400-italic.woff2`, `general-sans-500.woff2`, `general-sans-600.woff2` | General Sans | Reading text and all other text |
+| File                                                                                                          | Family                             | Where it is used                |
+| ------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------- |
+| `sentient-200.woff2`, `sentient-200-italic.woff2`                                                             | Sentient ExtraLight and its italic | Titles, headings and the brand  |
+| `general-sans-400.woff2`, `general-sans-400-italic.woff2`, `general-sans-500.woff2`, `general-sans-600.woff2` | General Sans                       | Reading text and all other text |
 
 ## Why they are fetched, not committed
 
