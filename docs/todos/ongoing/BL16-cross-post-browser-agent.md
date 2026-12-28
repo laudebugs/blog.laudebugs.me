@@ -33,7 +33,7 @@ Publish "Can a Browser Tab Run an Agent Loop?" on this blog as a copy whose cano
 - [x] Add the post and its figures
 - [x] Draw the figures in the blog's own fonts and colours
 - [ ] Publish the original, then compare this copy with its final text
-- [ ] Set `publishedOn` to the date the original went live
+- [x] Set `publishedOn` to the date the original went live
 
 ## Acceptance criteria
 

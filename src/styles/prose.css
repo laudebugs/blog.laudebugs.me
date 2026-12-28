@@ -70,17 +70,58 @@ h3 code {
   background: color-mix(in srgb, var(--tone-a) 35%, transparent);
 }
 
-.prose table {
-  display: block;
-  max-width: 100%;
+/* Tables: a tinted header in the small mono label style, rows divided by one thin line, a faint stripe and a hover tint.
+   The wrapper (rehype-table-wrap) scrolls sideways when the table is wider than the column. */
+.table-wrap {
+  margin: 1.4em 0 1.8em;
   overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
   border-collapse: collapse;
+  font-size: 0.95em;
+  line-height: 1.45;
 }
 
 .prose th,
 .prose td {
-  padding: 6px 12px;
+  /* Each column keeps a readable width, so a table scrolls sideways only when its columns no longer fit: two short
+     columns fit a phone, five do not. */
+  min-width: 7rem;
+  padding: 10px 14px;
   text-align: left;
+  vertical-align: top;
+}
+
+.prose thead th {
+  vertical-align: bottom;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone-a-ink);
+  background: color-mix(in srgb, var(--tone-a) 55%, transparent);
+}
+
+.prose td,
+.prose tbody th {
+  border-bottom: 1px solid var(--grid);
+}
+
+/* The first column labels its row; a row header written in HTML (th scope=row) looks the same as a first cell. */
+.prose td:first-child,
+.prose tbody th {
+  font-weight: 500;
+}
+
+.prose tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--tone-a) 14%, transparent);
+}
+
+.prose tbody tr:hover {
+  background: color-mix(in srgb, var(--tone-a) 30%, transparent);
 }
 
 .prose :not(pre) > code {
