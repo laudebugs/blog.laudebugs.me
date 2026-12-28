@@ -103,7 +103,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
 <style>
   .art {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-columns: minmax(0, 1fr) 220px;
     gap: 28px;
     align-items: start;
     padding-top: 24px;
@@ -202,16 +202,19 @@ const toc = headings.filter((heading) => heading.depth === 2);
     /* A long list scrolls inside the rail instead of running off the bottom of the screen. */
     max-height: calc(100vh - 48px);
     overflow-y: auto;
-    padding: 18px 20px;
+    padding: 14px 16px;
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    line-height: 1.4;
+    font-size: 0.85rem;
+    /* ExtraLight is too thin at this size. */
+    font-weight: 400;
+    line-height: 1.3;
     /* The same panel as the article, so the contents stay readable over the graph paper. */
     background: var(--panel);
   }
 
   .toc p {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -223,7 +226,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
   }
 
   .toc li {
-    margin-bottom: 8px;
+    margin-bottom: 5px;
   }
 
   .toc a {
