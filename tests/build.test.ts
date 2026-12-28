@@ -25,7 +25,7 @@ describe('the built site', () => {
     const css = text('.css')
       .map(({ content }) => content)
       .join('\n');
-    for (const family of ['Lora', 'Karla', 'DM Mono']) expect(css, family).toContain(family);
+    for (const family of ['Sentient', 'General Sans', 'DM Mono']) expect(css, family).toContain(family);
   });
 
   it('keeps every corner square and uses no shadows', () => {

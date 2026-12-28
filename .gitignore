@@ -34,3 +34,6 @@ coverage/
 
 node_modules
 .DS_Store
+
+# Fontshare font files are downloaded by scripts/fetch-fonts.mjs, not committed (their licence forbids it)
+src/assets/fonts/*.woff2

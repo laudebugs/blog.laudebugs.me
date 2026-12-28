@@ -17,11 +17,12 @@
 
 | Script | What it does |
 |---|---|
-| `pnpm dev` | Dev server (http://localhost:4321) |
-| `pnpm build` | Static build into `dist/`, then `pagefind --site dist` writes the search index to `dist/pagefind/` (config in `pagefind.yml`). `pnpm dev` has no index, so the dialog says search needs the built site; use `build` then `preview` to try search |
+| `pnpm dev` | Dev server (http://localhost:4321). First downloads the fonts if they are missing (see below) |
+| `pnpm build` | Downloads the fonts if missing, then a static build into `dist/`, then `pagefind --site dist` writes the search index to `dist/pagefind/` (config in `pagefind.yml`). `pnpm dev` has no index, so the dialog says search needs the built site; use `build` then `preview` to try search |
 | `pnpm preview` | Serves `dist/` |
 | `pnpm check` | Biome, `astro check --tsconfig tsconfig.site.json`, `tsc -p tsconfig.site.json` |
-| `pnpm test` | Vitest |
+| `pnpm test` | Vitest (its global setup also downloads the fonts if missing, so the first run needs network access) |
+| `node scripts/fetch-fonts.mjs` | Downloads Sentient and General Sans from Fontshare into `src/assets/fonts`, checks each file against its pinned hash, and does nothing when they are already there. `dev`, `build` and the tests run it for you |
 
 Astro's anonymous telemetry is switched off in these scripts.
 

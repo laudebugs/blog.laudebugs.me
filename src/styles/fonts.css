@@ -1,0 +1,50 @@
+/* Self-hosted fonts from Fontshare (Indian Type Foundry, ITF Free Font License): Sentient ExtraLight for titles and
+   General Sans for everything people read. The files are in src/assets/fonts and Vite fingerprints them, so the site
+   makes no request to a font host. */
+@font-face {
+  font-family: "Sentient";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../assets/fonts/sentient-200.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Sentient";
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../assets/fonts/sentient-200-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "General Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/general-sans-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "General Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/general-sans-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "General Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/general-sans-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "General Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/general-sans-600.woff2") format("woff2");
+}

@@ -23,7 +23,7 @@ dialog.search::backdrop {
   min-width: 0;
   padding: 6px 0;
   color: inherit;
-  font: 400 1.15rem var(--font-serif);
+  font: 400 1.1rem var(--font-body);
   background: transparent;
   border: 0;
   outline: 0;
@@ -53,7 +53,7 @@ dialog.search::backdrop {
 }
 .search [role="option"] b {
   display: block;
-  font: 500 1.1rem / 1.25 var(--font-serif);
+  font: 200 1.4rem / 1.2 var(--font-serif);
 }
 .search [role="option"] small {
   display: block;
