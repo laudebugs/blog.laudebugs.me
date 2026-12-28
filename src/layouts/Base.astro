@@ -24,10 +24,16 @@ import { themeInit } from '../scripts/theme';
 interface Props {
   title: string;
   description?: string;
+  /** The original's address, when this page is a copy of one on another site. */
+  canonicalUrl?: string;
 }
 
-const { title, description = 'Field notes on work and projects, by Laurence Ininda.' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const {
+  title,
+  description = 'Field notes on work and projects, by Laurence Ininda.',
+  canonicalUrl,
+} = Astro.props;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>

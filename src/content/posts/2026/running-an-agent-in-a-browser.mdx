@@ -1,0 +1,311 @@
+---
+title: 'Can a Browser Tab Run an Agent Loop?'
+publishedOn: '2026-12-04'
+summary: 'We put a small model in a browser tab, with no server, and tested whether it can drive an agent loop. Qwen3 1.7B finished 94 of 95 runs, but seven of the nine models we tried fell short.'
+slug: 'running-an-agent-in-a-browser'
+canonicalUrl: 'https://buildanagent.fyi/blog/running-an-agent-in-a-browser/'
+tags: ['ai agents', 'webgpu', 'typescript']
+---
+
+A small model can run in a browser tab, with no server behind it, and drive an agent loop. We built that setup for our online textbook on building an AI agent, so readers can run its code examples against a model on their own computer. Choosing the model mattered most: only two of the nine we tried passed our test. This article explains how a model runs in a tab, why we chose WebLLM, how we built the bridge that lets small models call tools, and how we keep the model apart from the code that calls it.
+
+## A model runs in a tab on the reader’s GPU
+
+In the browser, a model runs by borrowing the reader’s graphics card. [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) gives a page access to the GPU’s compute shaders, and WebAssembly runs the code that drives them. The model’s weights sit in GPU memory while it runs, so GPU memory, not speed, sets the first limit. If the weights don’t fit, the model won’t run at all. In [WebLLM](https://github.com/mlc-ai/web-llm)’s [estimates](https://github.com/mlc-ai/web-llm/blob/main/src/config.ts), Qwen3 1.7B asks for about 2 GB of GPU memory while Qwen3 4B asks for about 3.4 GB of GPU memory.
+
+<figure>
+  <img src="/assets/images/running-an-agent-in-a-browser/gpu-memory.svg" alt="The page code drives the reader's GPU through WebGPU, and the model runs only if its weights fit in GPU memory: Qwen3 1.7B needs about 2 GB and Qwen3 4B about 3.4 GB." />
+  <figcaption>The model in GPU memory</figcaption>
+</figure>
+
+The web page’s code drives the GPU through WebGPU, and the weights must fit in GPU memory first.
+
+## Who can run a model in a browser tab?
+
+Three facts about the browser decide who can run a model in a tab.
+
+**First, WebGPU needs a secure context and a recent browser.**
+
+| Browser | WebGPU from | Platforms | Source |
+| --- | --- | --- | --- |
+| Chrome | 113 | Mac, Windows, ChromeOS | [Chrome blog](https://developer.chrome.com/blog/webgpu-release) |
+| Chrome on Android | 121 | Android 12 and later, ARM, Qualcomm or Intel GPUs | [What’s new in WebGPU (Chrome 121)](https://developer.chrome.com/blog/new-in-webgpu-121) |
+| Safari | 26 | macOS, iOS, iPadOS | [Can I use: WebGPU](https://caniuse.com/webgpu) |
+| Firefox | 141 | Windows | [Firefox 141 release notes](https://www.mozilla.org/en-US/firefox/141.0/releasenotes/) |
+
+A reader whose browser falls short gets the textbook’s scripted model instead, which plays back replies written in advance.
+
+**Second, the browser decides how much a web page can store.** Chromium browsers and Safari let a site use up to 60% of the disk. Firefox allows 10% of the disk or 10 GiB, whichever is smaller.
+
+On a device that is low on storage, a browser evicts a whole origin (the website and its saved data) at once. With tracking prevention on, Safari deletes script-written data after seven days of browser use where the user hasn’t interacted with the site. A downloaded model is therefore a convenience that the browser may take back, so a reader should expect to download it again.
+
+**Third, a phone’s browser limits a page’s memory (although reporting disagrees on these limits).** One [May 2026 paper](https://arxiv.org/html/2605.20706) that ran models in phone browsers puts Safari’s limit on iOS at under 500 MB per tab. A [developer’s crash log](https://developer.apple.com/forums/thread/823061) from an iPhone 17 Pro shows iOS killing a page’s process at 2 GB. WebLLM’s own estimate is 1.4 GB of GPU memory for Qwen3 0.6B, the smallest model we measured, so it may not fit on a phone. It also finished only 2 of our 95 runs, so for this use case, phones run the scripted model alone.
+
+For a runtime in the browser, we set four requirements:
+
+1. Generating text shouldn’t freeze the page, so the runtime had to run off the page’s main thread, in a Web Worker.
+2. The runtime had to speak the [OpenAI chat API](https://platform.openai.com/docs/api-reference/chat), so our gateway (the part of our SDK that sends each model request) could post to it without changes.
+3. The runtime’s licence had to be a permissive open-source licence such as Apache-2.0 or MIT, with no fee or separate licence for production use.
+4. The runtime had to support tool calling, because every chapter’s agent loop calls tools.
+
+No runtime we looked at met all four. We chose WebLLM, which met the first three, and built the missing piece ourselves: a bridge that lets smaller models call tools.
+
+## An inference runtime turns the model’s weights into replies
+
+A model is a file of weights[^weights], and something must use those weights to turn a prompt into a reply. The code that does this job is called an inference runtime.
+
+> **Inference runtime:** code that loads the weights, turns a prompt into tokens and runs the model’s math on the GPU, one token at a time.
+
+On a server, a runtime such as [vLLM](https://github.com/vllm-project/vllm) or [llama.cpp](https://github.com/ggml-org/llama.cpp) does this work. A tab has no server, so an in-browser runtime must ship as JavaScript and WebAssembly and reach the GPU through WebGPU.
+
+<figure>
+  <img src="/assets/images/running-an-agent-in-a-browser/runtime-homes.svg" alt="A prompt reaches a GPU through a runtime in both places: a server runs vLLM or llama.cpp, while a tab runs JavaScript and WebAssembly and reaches the reader's GPU through WebGPU." />
+  <figcaption>Same job, different home</figcaption>
+</figure>
+
+Each runtime also exposes an interface (API) that SDKs use to send requests to the model. WebLLM speaks the [OpenAI chat API](https://platform.openai.com/docs/api-reference/chat), so the [`@buildanagent`](https://github.com/laudebugs/buildanagent) SDK and other OpenAI-compatible SDKs can send requests to it unchanged.
+
+We compared three runtimes as of November 2026: WebLLM, Chrome’s Prompt API and Transformers.js.
+
+Chrome’s [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) lets a page send requests to the browser’s built-in model and get replies. But it doesn’t speak the OpenAI chat API, and Chrome’s guide documents no tool calling, although the [API’s proposal](https://github.com/webmachinelearning/prompt-api#tool-use) describes it. We’d have had to build a bridge for each. Transformers.js supports tool calling, but it doesn’t speak the OpenAI chat API either.
+
+Here is how we’d ask the same question through each one.
+
+WebLLM takes an OpenAI-style chat request and runs the model in a Web Worker:
+
+```ts
+/** WebLLM: the OpenAI chat API, served from a Web Worker that runs WebLLM's engine. */
+export async function askWebLLM(worker: unknown): Promise<string | null | undefined> {
+  const engine = await CreateWebWorkerMLCEngine(worker, "Qwen3-1.7B-q4f16_1-MLC");
+  const reply = await engine.chat.completions.create({
+    messages: [{ role: "user", content: QUESTION }],
+  });
+  return reply.choices[0]?.message.content;
+}
+```
+
+Chrome’s Prompt API is an interface of its own, and it runs on the page only:
+
+```ts
+/** Chrome's Prompt API: an interface of its own, available on the page only. */
+export async function askPromptApi(): Promise<string> {
+  const session = await LanguageModel.create();
+  return session.prompt(QUESTION);
+}
+```
+
+Transformers.js runs the model through a pipeline of its own, which takes the chat messages and returns the whole chat, with the reply last:
+
+```ts
+/** Transformers.js: a pipeline that takes chat messages and returns the whole chat, with the reply last. */
+export async function askTransformersJs() {
+  const generator = await pipeline("text-generation", "onnx-community/Qwen3-1.7B-ONNX", {
+    device: "webgpu",
+    dtype: "q4f16",
+  });
+  const [output] = await generator([{ role: "user", content: QUESTION }], { max_new_tokens: 256 });
+  return output?.generated_text.at(-1)?.content;
+}
+```
+
+Code written with WebLLM’s runtime carries over to a hosted model, one that runs on a company’s servers or in the public cloud, such as OpenAI’s API or Amazon Bedrock. Many hosted models accept the same OpenAI-style request as WebLLM, so switching means swapping the WebLLM engine for an API client and a model name:
+
+```ts
+/** A hosted model: an API client replaces the engine, and the call itself stays the same. */
+export async function askHosted(apiKey: string | undefined): Promise<string | null | undefined> {
+  const model = "gpt-4.1-mini";
+  const client = new OpenAI({ apiKey });
+  const reply = await client.chat.completions.create({
+    model,
+    messages: [{ role: "user", content: QUESTION }],
+  });
+  return reply.choices[0]?.message.content;
+}
+```
+
+Code written using Chrome’s Prompt API or Transformers.js doesn’t carry over in the same way. In Chrome, the Prompt API runs only [Gemini Nano](https://developer.chrome.com/docs/ai/prompt-api#use_the_prompt_api), Google’s foundation model, and [Chrome picks which version](https://developer.chrome.com/docs/ai/understand-built-in-model-management) to download for the reader’s device. You can’t load an open-source model such as Qwen3 into it, because `LanguageModel.create()` takes no model name or weights. So using another model means rewriting that code for another runtime. Transformers.js can load other models, but moving to a hosted one means rewriting its pipeline calls as OpenAI-style requests.
+
+The table below compares the three runtimes. It includes results from our tests of tool calling with Qwen3 models on two of them, WebLLM and Transformers.js.
+
+| Approach | Web Worker | Tool calling | What we found |
+| --- | --- | --- | --- |
+| WebLLM 0.2.89 (`@mlc-ai/web-llm`, Apache-2.0) | Yes, and Service Workers | Only Hermes 7B and 8B builds; refused every Qwen3 model | Speaks the OpenAI chat API; Qwen3 1.7B finished 94 of 95 runs behind our bridge, and Qwen3 0.6B finished 2 |
+| Transformers.js 4.3.2 | Yes | `tools` in the text-generation pipeline since 4.2.0 | Qwen3 0.6B finished 12 of 70 measured runs, then stalled twice |
+| Chrome’s Prompt API (Chrome 148) | No, “isn’t available in Web Workers for now” | None documented | Model ships with the browser; desktop only, needs 22 GB of free disk and either more than 4 GB of VRAM or 16 GB of RAM |
+
+The Prompt API failed the Web Worker requirement outright, and no work on our side could fix that. Transformers.js was closer. We ran it beside WebLLM on Qwen3 0.6B only, and each stall grew on-device memory swap by 5 GB or more until we stopped the run by hand. We never measured its 1.7B or 4B builds, so its result decides nothing either way.
+
+So we chose WebLLM. It met three of the four requirements as shipped: it runs in a Web Worker, speaks the OpenAI chat API and is licensed Apache-2.0. Transformers.js met three as well, with a Web Worker, Apache-2.0 and `tools` in its pipeline, but it speaks no OpenAI-style API, and its one measured model stalled twice. WebLLM’s gap was one we could build around.
+
+That gap was tool calling for Qwen3. As of the latest [WebLLM](https://webllm.mlc.ai/docs/) version (v0.2.89), WebLLM’s `tools` parameter accepts only certain models, the [Hermes-2-Pro](https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B) and [Hermes-3](https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B) builds of 7B and 8B. Those builds are too big for many readers: the smallest downloads about 4 GB and asks for about 4 GB of GPU memory, against about 1 GB and 2 GB for Qwen3 1.7B. For any other model, WebLLM throws `UnsupportedModelIdError` before the model writes a token, because of its own allow-list of model IDs.
+
+So we built our own tool-call bridge to close that gap.
+
+## WebLLM downloads a model in three parts
+
+WebLLM fetches a model in three parts, the weights, a chat config and a compiled library, and caches each one separately. It runs the model in a Web Worker that we start only when the reader picks a local model and clicks the Run button. So a page that never runs the examples that call the model downloads nothing.
+
+| Part | What it holds | Cache |
+| --- | --- | --- |
+| Weights | `params_shard_N.bin` files, `tensor-cache.json` and the tokenizer | `webllm/model` |
+| Chat config | `mlc-chat-config.json` | `webllm/config` |
+| Compiled library | a `.wasm` file, such as `Qwen3-1.7B-q4f16_1_cs1k-webgpu.wasm` | `webllm/wasm` |
+
+The weights are the bulk of what users download. Qwen3 1.7B downloads about 1 GB, split into weight files[^shards], the largest of which is about 156 MB, and it asks for about 2 GB of GPU memory. The same model often comes in two versions, unquantized and quantized. The unquantized version keeps each weight at full size, often 16 bits. The quantized version stores each weight in fewer bits, often 8 or 4, so it downloads faster and needs less GPU memory, but it can lose some accuracy.
+
+> **Quantization:** storing a model’s weights at lower precision, in fewer bits each, while trying to keep as much accuracy as possible
+
+Qwen3 1.7B comes in both versions. The [unquantized original](https://huggingface.co/Qwen/Qwen3-1.7B) stores 16 bits per weight, and the [quantized build we use](https://huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC) stores about 4. Hugging Face’s [quantization guide](https://huggingface.co/docs/transformers/main/en/quantization/overview) explains the methods in more depth.
+
+The unquantized weights alone would need about 4 GB of GPU memory, more than many laptop GPUs can spare. We use the quantized build because at about 4 bits it downloads as roughly 1 GB and runs in about 2 GB of GPU memory, small enough for a typical laptop GPU.
+
+WebLLM fetches the weights from Hugging Face and the compiled library, the `.wasm` file that runs the model on the GPU, from [MLC’s GitHub repository](https://github.com/mlc-ai/binary-mlc-llm-libs). We pin the library to one commit, and each model carries SHA-384 hashes of its chat config, its tokenizer and its library, which WebLLM checks after each download.
+
+<figure>
+  <img src="/assets/images/running-an-agent-in-a-browser/browser-downloads.svg" alt="Only the book comes from Cloudflare. The weights and chat config come from Hugging Face into two caches, the compiled library comes from GitHub into a third, and one Web Worker reads the caches to run the model." />
+  <figcaption>Where each download comes from</figcaption>
+</figure>
+
+The book itself is served from Cloudflare. WebLLM has no hash for the weight files, so it can’t check them.
+
+## Writing the tool-call bridge
+
+Small models are poor at formatting. Asked for JSON, a model under 2 billion parameters often adds prose, drops a brace or invents a tool name, and the agent loop fails on a call it cannot read. A grammar takes that problem away, so the model only has to decide which tool to call and when to answer.
+
+> A grammar is a set of rules for what the output may look like, such as a JSON schema. While the model writes, the runtime allows only the tokens that keep the text valid under those rules, so even a small model writes calls of the right shape.
+
+The model itself knows nothing of the grammar; the runtime imposes it from outside.
+
+<figure>
+  <img src="/assets/images/running-an-agent-in-a-browser/constrained-decoding.svg" alt="After the output so far, the grammar allows tool_call and answer as the next token, and blocks Sure, I can and toolcall." />
+  <figcaption>One step of constrained decoding</figcaption>
+</figure>
+
+At each step the model proposes tokens and the grammar strikes any that would break the shape. Prose or a misspelled type never reaches the output.
+
+With a grammar handling the format, a small model has one job left: choosing the next step. Most of the models we tested still failed at that job, as the results below show.
+
+The bridge we built, which [WebLLM’s README](https://github.com/mlc-ai/web-llm#readme) calls manual function calling, works in three steps.
+
+**First, we write the tools into the system prompt**, after instructions to reply with exactly one JSON object. Each tool takes a line for its name and description and a line for the schema of its parameters:
+
+```ts
+/** The system prompt: the protocol, then every tool with the schema of its parameters. */
+export function systemPrompt(tools: readonly Tool[]): string {
+  const listed = tools.map(
+    (tool) =>
+      `- ${tool.function.name}: ${tool.function.description}\n` +
+      `  parameters: ${JSON.stringify(tool.function.parameters)}`,
+  );
+  return [PROTOCOL, `Tools:\n${listed.join("\n")}`].join("\n\n");
+}
+```
+
+**Second, the model replies with one JSON object per turn**, either a tool call or a final answer. These two replies come from a recorded run of the book’s tool-loop listing (a listing is a code example that readers can run) on Qwen3 1.7B:
+
+```json
+{"type": "tool_call", "name": "weather", "arguments": {"city": "Lisbon", "unit": "C"}}
+{"type": "answer", "text": "The weather in Lisbon is 21°C."}
+```
+
+**Third, a schema holds each reply to that shape**. We pass it to WebLLM’s JSON mode with every request. It has one branch for each tool, with the tool’s name and parameters, and one branch for the final answer:
+
+```ts
+/** The schema of a reply: a call of one known tool with its arguments, or a final answer. */
+export function envelopeSchema(tools: readonly Tool[]) {
+  const calls = tools.map((tool) => ({
+    type: "object",
+    properties: {
+      type: { type: "string", enum: ["tool_call"] },
+      name: { type: "string", enum: [tool.function.name] },
+      arguments: tool.function.parameters,
+    },
+    required: ["type", "name", "arguments"],
+    additionalProperties: false,
+  }));
+  const answer = {
+    type: "object",
+    properties: { type: { type: "string", enum: ["answer"] }, text: { type: "string" } },
+    required: ["type", "text"],
+    additionalProperties: false,
+  };
+  return { anyOf: [...calls, answer] };
+}
+
+/** Asks the engine for one reply, held to the schema by its JSON mode. */
+export function askWithSchema(
+  engine: ChatEngine,
+  messages: readonly Message[],
+  tools: readonly Tool[],
+): Promise<ChatReply> {
+  return engine.chat.completions.create({
+    messages,
+    response_format: { type: "json_object", schema: JSON.stringify(envelopeSchema(tools)) },
+  });
+}
+```
+
+The grammar then holds the model to a known tool and to arguments of the right shape. The bridge then maps the parsed response object to an OpenAI tool call, so the agent code never learns that the call began as text. The mapping is safe because the grammar fixes the shape of every reply: it is one of the envelopes the bridge expects, unless the output limit cuts it short.
+
+<figure>
+  <img src="/assets/images/running-an-agent-in-a-browser/bridge-round-trip.svg" alt="Going out, the bridge turns the request's tools into a prompt and a schema for WebLLM's JSON mode. Coming back, it turns the model's JSON text into the tool_calls that the agent code reads." />
+  <figcaption>The bridge in both directions</figcaption>
+</figure>
+
+When the agent sends a request, the bridge writes the tools we define into the system prompt and builds a schema from them. The model replies in JSON text, and the bridge translates that text into the OpenAI format our agent code reads. In the recorded run above, the model first asked for the `weather` tool, so the bridge passed the agent a tool call to run. Once the model had the result, it wrote its final answer, and the bridge passed on only the sentence inside: “The weather in Lisbon is 21°C.”
+
+## Three gotchas to account for
+
+- **Thinking breaks JSON mode.** A model’s `<think>` block isn’t valid JSON, so the bridge turns thinking off. But WebLLM 0.2.89 answers that switch by writing an empty `<think>` block into the reply, even for models that never think, so the bridge sends the switch only to models that support thinking.
+- **The engine forgets the conversation between requests.** The bridge resends the whole history each time. It rewrites the model’s earlier turns as envelopes and wraps tool results in `<tool_response>` tags.
+- **The grammar does not replace the parser.** An output limit can cut a constrained reply short, so the parser still checks every envelope and returns anything malformed as text flagged unparseable. The SDK then checks each call’s arguments against the tool’s schema, as it does with a hosted model.
+
+A fetch shim, a function that stands in for a network request, joins the pieces. The SDK’s gateway posts to `/chat/completions`, and the shim answers that one endpoint in the server-sent-event format a hosted model uses, from the model in the page. The listings run unchanged.
+
+## Only two of the nine models we tested could call tools reliably
+
+We ran nine small models through the same test: 19 of the book’s tool-calling examples, five times each. A run counts as finished when the model calls at least one tool, every call is valid and runs, and the model then gives a final answer. We set the pass mark before the first run, at 80% of the 95 runs.
+
+| Rank | Model | Finished runs | Median time per run | Most common failure |
+| --- | --- | --- | --- | --- |
+| 1 | **Qwen3 1.7B** (passed) | 94 of 95 (99%) | 2.4 s | Tool error, once |
+| 2 | **Qwen3 4B** (passed) | 81 of 95 (85%) | 5.3 s | Answered without calling a tool |
+| 3 | Ministral 3 3B | 54 of 95 (57%) | 12.4 s | Never gave a final answer |
+| 4 | MiniCPM5 2B | 49 of 95 (52%) | 3.1 s | Answered without calling a tool |
+| 5 | Qwen3.5 2B | 48 of 95 (51%) | 4.1 s | Answered without calling a tool |
+| 6 | Qwen3.5 0.8B | 7 of 95 (7%) | 2.1 s | Answered without calling a tool |
+| 7 (tie) | Qwen3 0.6B | 2 of 95 (2%) | 0.8 s | Answered without calling a tool |
+| 7 (tie) | SmolLM2 1.7B | 2 of 95 (2%) | 1.1 s | Answered without calling a tool |
+| 9 | LFM2.5 1.2B | 0 of 95 (0%) | 1.0 s | Answered without calling a tool |
+
+Qwen3 1.7B became our default because it was both the most reliable model and the faster of the two that passed. All the runs came from one Apple M1 Pro with 16 GB of memory on 2026-11-29, so expect different times on other machines. The [research report](https://github.com/laudebugs/buildanagent/blob/main/docs/research/book/tool-calling-on-small-browser-models.md) explains the method in full, and a [follow-up report](https://github.com/laudebugs/buildanagent/blob/main/docs/research/book/more-small-models-for-the-playground.md) covers the six models other than Qwen3 0.6B, 1.7B and 4B.
+
+The results also showed three limitations:
+
+- **Small models often answer when they should call a tool.** Of the 518 failed runs, 457 ended this way. In most of them the JSON was valid, but the model had chosen the wrong step.
+- **Our bridge may favour Qwen3.** We measured Qwen3 first, and the bridge wraps tool results the way Qwen3’s own template does. Other models are trained on other tool-call formats, and we haven’t tested how much that matters.
+- **Using a model’s own format wasn’t a clear fix.** We tried it on two models, with 19 runs each. MiniCPM5 2B went from 9 finished runs to 13 and Qwen3.5 2B from 11 to 6, and neither reached the 16 needed to pass.
+
+## The model stays outside the sandbox that runs the code
+
+The code of a listing and the model must live in different places. The listing’s code runs in an iframe with `sandbox="allow-scripts"` and never `allow-same-origin`, so the code has an opaque origin and cannot reach the book’s storage. The frame’s own content security policy blocks every network request, which leaves the code no way to reach a model directly.
+
+So the page holds the model. The frame’s stand-in for the example’s model sends each model call to the page by `postMessage`, and the page answers from the model. The page accepts requests only from that run’s own frame, only in the protocol’s shape and at most four at a time. When the run ends, the page stops accepting requests and aborts any still waiting.
+
+The engine worker is the one place that reaches out: it alone may connect to the hosts the model loads from, under a policy of its own. Every page of the book keeps `connect-src 'self'`. In return for that isolation, we had to write a message protocol that connects the frame, the page and the worker.
+
+## What a real model taught us that a scripted one couldn’t
+
+When we started writing the book, a scripted model stood in for a real one. The scripted model proved that our code runs, but we needed a real model to learn where that code breaks. A scripted model replies exactly as its author planned, so each listing receives the messages it expects. Real models follow no script. When we ran the listings against one, a listing stopped with “the request is malformed” because the assistant’s message arrived as a list of text parts. Others threw errors when the model skipped a tool call, misnamed a tool or sent bad arguments.
+
+We fixed each of those failures, so a listing now runs to its end even when the model makes one of these mistakes. If the model skips a step, a check tells the reader which one. Some checks hold only for the scripted model’s exact replies. We mark those checks script-only, and a run on a real model skips them.
+
+## Yes, a browser tab can run an agent loop
+
+A browser tab can run an agent loop, provided the model can call tools reliably. Seven of the nine models we tested fell short of our pass mark, and our bridge may have held some of them back. Behind that same bridge, however, Qwen3 1.7B finished 94 of 95 runs on one Apple M1 Pro, with no server running the model.
+
+To watch one run, open any chapter of the [manual](https://manual.buildanagent.fyi/call-workflow-loop/), press Try it on a listing, and choose Qwen3 1.7B on a computer. The first run downloads about 1 GB, and later runs start from the browser’s cache.
+
+[^weights]: Weights are the numbers a model learned in training. Qwen3 1.7B has about 2 billion of them: its model card says 1.7 billion, and Hugging Face counts 2.03 billion in the files. To produce a token, the runtime turns the text so far into vectors and multiplies them by the weight matrices, layer after layer, until it has a score for every possible next token. It picks one, appends it and repeats. Training tuned the weights so these scores predict good text; the runtime only reads them. A quantized build such as `q4f16_1` stores each weight in about 4 bits, so about 2 billion weights fit in roughly 1 GB.
+
+[^shards]: Shards are the pieces a model’s weights are split into, the `params_shard_N.bin` files. Instead of one 1 GB file, Qwen3 1.7B ships as many smaller ones, the largest about 156 MB. Smaller pieces download in parallel, cache one by one and, after a dropped connection, leave only the unfinished pieces to fetch. `tensor-cache.json` maps each tensor to the shard that holds it.

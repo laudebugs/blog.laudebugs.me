@@ -17,6 +17,8 @@ The source of https://blog.laudebugs.me: field notes on work and projects, mostl
 
 Posts are MDX files in `src/content/posts/<year>/`. Some have Sandpack and StackBlitz embeds, and one has a live example.
 
+A post first published on another site sets `canonicalUrl` in its front matter to the original's address. The page then names the original as canonical and credits it, and the sitemap leaves the page out. Every new post also adds its address to `fixtures/addresses.txt`.
+
 When using twoslash, the `// comments` must be at the start of the line.
 
 ## Checks

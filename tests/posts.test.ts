@@ -18,7 +18,7 @@ function postPages(): string[] {
 describe('the posts', () => {
   it('are served at exactly the addresses of the live site: none missing, none extra', () => {
     expect(postPages()).toEqual(expected);
-    expect(expected).toHaveLength(21);
+    expect(expected).toHaveLength(22);
   });
 
   it('render with one title, the article panel and no leaked Vocs or MDX syntax', () => {

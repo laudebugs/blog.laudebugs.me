@@ -17,5 +17,6 @@
 /posts/2025/experimenting-and-viewing-work-as-a-play-lessons-from-the-year
 /posts/2026/problem-definition-as-the-new-frontier
 /posts/2026/referencing-viewchild-queries-within-defer-blocks
+/posts/2026/running-an-agent-in-a-browser
 /posts/2026/the-gap-between-man-and-machine
 /posts/2026/utilizing-angulars-provideappinitializer-with-module-federation-remotes
