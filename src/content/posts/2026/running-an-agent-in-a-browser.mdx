@@ -9,13 +9,15 @@ tags: ['ai agents', 'webgpu', 'typescript']
 
 import Figure from '../../../components/Figure.astro';
 
-A small model can run in a browser tab, with no server behind it, and drive an agent loop. We built that setup for our online textbook on building an AI agent, so readers can run its code examples against a model on their own computer.
+To build online live examples for our textbook on [building an AI agent](https://manual.buildanagent.fyi/), we run an LLM model inside of a browser so readers can run its code examples against a model on their own computer.
 
-Choosing the model mattered most: only two of the nine we tried passed our test. This article explains how a model runs in a tab, why we chose WebLLM, how we built the bridge that lets small models call tools, and how we keep the model apart from the code that calls it.
+In this article, we elaborate more on how a model can run in a tab, why we chose WebLLM, and how we built the bridge that lets small models call tools.
 
 ## A model runs in a tab on the reader’s GPU
 
-In the browser, a model runs by borrowing the reader’s graphics card. [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) gives a page access to the GPU’s compute shaders, and WebAssembly runs the code that drives them. The model’s weights sit in GPU memory while it runs, so GPU memory, not speed, sets the first limit. If the weights don’t fit, the model won’t run at all. In [WebLLM](https://github.com/mlc-ai/web-llm)’s [estimates](https://github.com/mlc-ai/web-llm/blob/main/src/config.ts), Qwen3 1.7B asks for about 2 GB of GPU memory while Qwen3 4B asks for about 3.4 GB of GPU memory.
+In the browser, a model runs by borrowing the reader’s graphics card. [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) gives a page access to the GPU’s compute shaders, and WebAssembly runs the code that drives them.
+
+The model’s weights sit in GPU memory while it runs. So GPU memory, not speed, sets the first limit. If the weights don’t fit, the model won’t run at all. In [WebLLM](https://github.com/mlc-ai/web-llm)’s [estimates](https://github.com/mlc-ai/web-llm/blob/main/src/config.ts), Qwen3 1.7B asks for about 2 GB of GPU memory while Qwen3 4B asks for about 3.4 GB of GPU memory.
 
 <Figure
   name="running-an-agent-in-a-browser/gpu-memory"
@@ -46,16 +48,14 @@ On a device that is low on storage, a browser evicts a whole origin (the website
 
 **Third, a phone’s browser limits a page’s memory (although reporting disagrees on these limits).** One [May 2026 paper](https://arxiv.org/html/2605.20706) that ran models in phone browsers puts Safari’s limit on iOS at under 500 MB per tab. A [developer’s crash log](https://developer.apple.com/forums/thread/823061) from an iPhone 17 Pro shows iOS killing a page’s process at 2 GB. WebLLM’s own estimate is 1.4 GB of GPU memory for Qwen3 0.6B, the smallest model we measured, so it may not fit on a phone. It also finished only 2 of our 95 runs, so for this use case, phones run the scripted model alone.
 
-For a runtime in the browser, we set four requirements:
+For a runtime in the browser, we set four requirements for a good user experience:
 
 1. Generating text shouldn’t freeze the page, so the runtime had to run off the page’s main thread, in a Web Worker.
 2. The runtime had to speak the [OpenAI chat API](https://platform.openai.com/docs/api-reference/chat), so our gateway (the part of our SDK that sends each model request) could post to it without changes.
 3. The runtime’s licence had to be a permissive open-source licence such as Apache-2.0 or MIT, with no fee or separate licence for production use.
 4. The runtime had to support tool calling, because every chapter’s agent loop calls tools.
 
-No runtime we looked at met all four. We chose WebLLM, which met the first three, and built the missing piece ourselves: a bridge that lets smaller models call tools.
-
-## An inference runtime turns the model’s weights into replies
+## Evaluating in-browser LLM runtimes
 
 A model is a file of weights[^weights], and something must use those weights to turn a prompt into a reply. The code that does this job is called an inference runtime.
 
@@ -71,7 +71,7 @@ On a server, a runtime such as [vLLM](https://github.com/vllm-project/vllm) or [
 
 Each runtime also exposes an interface (API) that SDKs use to send requests to the model. WebLLM speaks the [OpenAI chat API](https://platform.openai.com/docs/api-reference/chat), so the [`@buildanagent`](https://github.com/laudebugs/buildanagent) SDK and other OpenAI-compatible SDKs can send requests to it unchanged.
 
-We compared three runtimes as of November 2026: WebLLM, Chrome’s Prompt API and Transformers.js.
+**We compared three runtimes** as of November 2026: WebLLM, Chrome’s Prompt API and Transformers.js.
 
 Chrome’s [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) lets a page send requests to the browser’s built-in model and get replies. But it doesn’t speak the OpenAI chat API, and Chrome’s guide documents no tool calling, although the [API’s proposal](https://github.com/webmachinelearning/prompt-api#tool-use) describes it. We’d have had to build a bridge for each. Transformers.js supports tool calling, but it doesn’t speak the OpenAI chat API either.
 
@@ -141,7 +141,7 @@ The table below compares the three runtimes. It includes results from our tests 
 
 The Prompt API failed the Web Worker requirement outright, and no work on our side could fix that. Transformers.js was closer. We ran it beside WebLLM on Qwen3 0.6B only, and each stall grew on-device memory swap by 5 GB or more until we stopped the run by hand. We never measured its 1.7B or 4B builds, so its result decides nothing either way.
 
-So we chose WebLLM. It met three of the four requirements as shipped: it runs in a Web Worker, speaks the OpenAI chat API and is licensed Apache-2.0. Transformers.js met three as well, with a Web Worker, Apache-2.0 and `tools` in its pipeline, but it speaks no OpenAI-style API, and its one measured model stalled twice. WebLLM’s gap was one we could build around.
+**So we chose WebLLM**. It met three of the four requirements as shipped: it runs in a Web Worker, speaks the OpenAI chat API and is licensed Apache-2.0. Transformers.js met three as well, with a Web Worker, Apache-2.0 and `tools` in its pipeline, but it speaks no OpenAI-style API, and its one measured model stalled twice. WebLLM’s gap was one we could build around.
 
 That gap was tool calling for Qwen3. As of the latest [WebLLM](https://webllm.mlc.ai/docs/) version (v0.2.89), WebLLM’s `tools` parameter accepts only certain models, the [Hermes-2-Pro](https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B) and [Hermes-3](https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B) builds of 7B and 8B. Those builds are too big for many readers: the smallest downloads about 4 GB and asks for about 4 GB of GPU memory, against about 1 GB and 2 GB for Qwen3 1.7B. For any other model, WebLLM throws `UnsupportedModelIdError` before the model writes a token, because of its own allow-list of model IDs.
 
@@ -301,25 +301,19 @@ The results also showed three limitations:
 - **Our bridge may favour Qwen3.** We measured Qwen3 first, and the bridge wraps tool results the way Qwen3’s own template does. Other models are trained on other tool-call formats, and we haven’t tested how much that matters.
 - **Using a model’s own format wasn’t a clear fix.** We tried it on two models, with 19 runs each. MiniCPM5 2B went from 9 finished runs to 13 and Qwen3.5 2B from 11 to 6, and neither reached the 16 needed to pass.
 
-## The model stays outside the sandbox that runs the code
-
-The code of a listing and the model must live in different places. The listing’s code runs in an iframe with `sandbox="allow-scripts"` and never `allow-same-origin`, so the code has an opaque origin and cannot reach the book’s storage. The frame’s own content security policy blocks every network request, which leaves the code no way to reach a model directly.
-
-So the page holds the model. The frame’s stand-in for the example’s model sends each model call to the page by `postMessage`, and the page answers from the model. The page accepts requests only from that run’s own frame, only in the protocol’s shape and at most four at a time. When the run ends, the page stops accepting requests and aborts any still waiting.
-
-The engine worker is the one place that reaches out: it alone may connect to the hosts the model loads from, under a policy of its own. Every page of the book keeps `connect-src 'self'`. In return for that isolation, we had to write a message protocol that connects the frame, the page and the worker.
-
 ## What a real model taught us that a scripted one couldn’t
 
-When we started writing the book, a scripted model stood in for a real one. The scripted model proved that our code runs, but we needed a real model to learn where that code breaks. A scripted model replies exactly as its author planned, so each listing receives the messages it expects. Real models follow no script. When we ran the listings against one, a listing stopped with “the request is malformed” because the assistant’s message arrived as a list of text parts. Others threw errors when the model skipped a tool call, misnamed a tool or sent bad arguments.
+When we started writing the book, a scripted model stood in for a real one. The scripted model proved that our code in the textbook runs, but we needed a real model to learn where that code breaks. A scripted model replies exactly as its author planned, so each listing receives the messages it expects. Real models follow no script.
 
-We fixed each of those failures, so a listing now runs to its end even when the model makes one of these mistakes. If the model skips a step, a check tells the reader which one. Some checks hold only for the scripted model’s exact replies. We mark those checks script-only, and a run on a real model skips them.
+When we ran the listings against one, a listing stopped with “the request is malformed” because the assistant’s message arrived as a list of text parts. Others threw errors when the model skipped a tool call, misnamed a tool or sent bad arguments.
 
-## Yes, a browser tab can run an agent loop
+We fixed the failures. A listing now runs to its end even when the model makes one of these mistakes.
 
-A browser tab can run an agent loop, provided the model can call tools reliably. Seven of the nine models we tested fell short of our pass mark, and our bridge may have held some of them back. Behind that same bridge, however, Qwen3 1.7B finished 94 of 95 runs on one Apple M1 Pro, with no server running the model.
+## Postscript
 
-To watch one run, open any chapter of the [manual](https://manual.buildanagent.fyi/call-workflow-loop/), press Try it on a listing, and choose Qwen3 1.7B on a computer. The first run downloads about 1 GB, and later runs start from the browser’s cache.
+A browser tab **can** run an agent loop, provided the model can call tools reliably. Seven of the nine models we tested fell short of our pass mark, and the way we wrote the bridge may have held some of them back from performing better than they did.
+
+To see the live examples, open any chapter of the [manual](https://manual.buildanagent.fyi/call-workflow-loop/), press Try it on a listing, and choose Qwen3 1.7B on a computer. The first run downloads about 1 GB, and later runs start from the browser’s cache.
 
 [^weights]: Weights are the numbers a model learned in training. Qwen3 1.7B has about 2 billion of them: its model card says 1.7 billion, and Hugging Face counts 2.03 billion in the files.
 
