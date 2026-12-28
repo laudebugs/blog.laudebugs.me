@@ -18,6 +18,7 @@ The mockups load their fonts from Google Fonts so they open anywhere. The site i
 - **Page:** graph paper, 16px cells.
 - **Code blocks:** frosted glass (a lilac tint, no border), a filename label and Copy; focus lines dimmed, an error band, a highlighted line.
 - **Article:** the text on a white panel (dark purple in dark mode), a cover with its credit, an "On this page" rail, previous and next.
+- **Tables and the contents rail:** a table has a lilac header in the small mono label style, one thin line under each row, a faint stripe and a hover tint, and scrolls sideways inside the article when its columns no longer fit (each column keeps a minimum width). The "On this page" rail sits on the same panel colour as the article, so it stays readable over the graph paper, and a long list scrolls inside it.
 - **Theme:** light and dark, following the system, with a toggle that remembers the choice.
 
 ## Tokens

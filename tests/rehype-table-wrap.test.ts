@@ -1,4 +1,6 @@
+import { markdownConfigDefaults } from '@astrojs/markdown-remark';
 import { describe, expect, it } from 'vitest';
+import config from '../astro.config.mjs';
 import { rehypeTableWrap } from '../src/plugins/rehype-table-wrap.mjs';
 
 const el = (tagName: string, children: unknown[] = []) => ({ type: 'element', tagName, properties: {}, children });
@@ -25,10 +27,42 @@ describe('rehypeTableWrap', () => {
     }
   });
 
+  it('wraps a table written as HTML in an MDX post, which is a JSX node', () => {
+    const table = { type: 'mdxJsxFlowElement', name: 'table', attributes: [], children: [] };
+    const tree = { type: 'root', children: [table] };
+    rehypeTableWrap()(tree);
+    const wrapper = tree.children[0] as unknown as {
+      name: string;
+      attributes: { name: string; value: string }[];
+      children: unknown[];
+    };
+    expect(wrapper.name).toBe('div');
+    expect(wrapper.attributes.map((attribute) => attribute.name)).toEqual(['class', 'tabindex', 'role', 'aria-label']);
+    expect(wrapper.attributes[0]?.value).toBe('table-wrap');
+    expect(wrapper.children).toEqual([table]);
+  });
+
   it('leaves everything else alone', () => {
     const tree = { type: 'root', children: [el('p', [el('em')]), el('ul')] };
     const before = JSON.stringify(tree);
     rehypeTableWrap()(tree);
     expect(JSON.stringify(tree)).toBe(before);
+  });
+});
+
+describe("the site's Markdown processor", () => {
+  it('wraps a GitHub-style table, so the wiring in astro.config.mjs is covered, not only the plugin', async () => {
+    const markdown = config.markdown;
+    if (!markdown?.processor) throw new Error('astro.config.mjs has no markdown.processor');
+    const renderer = await markdown.processor.createRenderer({
+      ...markdownConfigDefaults,
+      ...markdown,
+      syntaxHighlight: false,
+    });
+    const { code } = await renderer.render('| a | b |\n|---|---|\n| 1 | 2 |\n', {
+      fileURL: new URL('file:///table.md'),
+    });
+    expect(code).toContain('<div class="table-wrap" tabindex="0" role="region"');
+    expect(code).toContain('<table>');
   });
 });

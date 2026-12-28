@@ -68,7 +68,6 @@ h3 code {
 
 .prose table {
   width: 100%;
-  min-width: 34rem;
   border-collapse: collapse;
   font-size: 0.95em;
   line-height: 1.45;
@@ -76,12 +75,15 @@ h3 code {
 
 .prose th,
 .prose td {
+  /* Each column keeps a readable width, so a table scrolls sideways only when its columns no longer fit: two short
+     columns fit a phone, five do not. */
+  min-width: 7rem;
   padding: 10px 14px;
   text-align: left;
   vertical-align: top;
 }
 
-.prose th {
+.prose thead th {
   vertical-align: bottom;
   font-family: var(--font-mono);
   font-size: 0.74rem;
@@ -92,11 +94,14 @@ h3 code {
   background: color-mix(in srgb, var(--tone-a) 55%, transparent);
 }
 
-.prose td {
+.prose td,
+.prose tbody th {
   border-bottom: 1px solid var(--grid);
 }
 
-.prose td:first-child {
+/* The first column labels its row; a row header written in HTML (th scope=row) looks the same as a first cell. */
+.prose td:first-child,
+.prose tbody th {
   font-weight: 500;
 }
 
