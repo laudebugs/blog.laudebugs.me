@@ -313,7 +313,7 @@ We fixed the failures. A listing now runs to its end even when the model makes o
 
 A browser tab **can** run an agent loop, provided the model can call tools reliably. Seven of the nine models we tested fell short of our pass mark, and the way we wrote the bridge may have held some of them back from performing better than they did.
 
-Perhaps some day we will have smaller and more capable models that can run locally enough to be useful. Our use case was an online textbook, but I can foresee small local models being useful where the internet is slow, or where a top-of-the-line model is more than the task needs.
+Perhaps some day we will have smaller and more capable models that can run locally enough to be useful. Our use case was an online textbook with live examples. But I can foresee small local models being useful where the internet is slow, or where a top-of-the-line model is more than the task needs.
 
 To see the examples live, open any chapter of the [manual](https://manual.buildanagent.fyi/call-workflow-loop/), press Try it on a listing, and choose Qwen3 1.7B on a computer. The first run downloads about 1 GB, and later runs start from the browser’s cache.
 
