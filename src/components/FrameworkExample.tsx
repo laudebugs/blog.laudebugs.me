@@ -64,7 +64,7 @@ function sandpackTheme(mode: 'light' | 'dark') {
       string: dark ? '#a6e3a1' : '#216b27',
     },
     font: {
-      body: '"General Sans", system-ui, sans-serif',
+      body: '"Public Sans", system-ui, sans-serif',
       mono: '"IBM Plex Mono", ui-monospace, monospace',
       size: '14px',
       lineHeight: '1.6',

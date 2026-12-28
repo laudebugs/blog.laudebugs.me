@@ -1,6 +1,6 @@
 /* The article text: the reading column, inline code, callouts, tables and images. Code blocks are in code.css. */
 .prose {
-  /* General Sans is the reading font; the titles are Sentient ExtraLight. */
+  /* Public Sans ExtraLight is the reading font; the titles are Sentient ExtraLight. */
   font-family: var(--font-body);
   font-size: 1.15rem;
   line-height: 1.68;

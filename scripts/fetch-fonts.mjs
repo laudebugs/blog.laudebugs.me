@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Downloads the two Fontshare families into src/assets/fonts at build time, instead of keeping them in the repository.
+// Downloads the Sentient family from Fontshare into src/assets/fonts at build time, instead of keeping them in the repository.
 // The ITF Free Font License lets us self-host the fonts on this site (section 01) but forbids making the font files
 // available to anyone else, "through any ... repository" included (section 02), and this repository is public. So the
 // files are fetched from Fontshare's official download, unchanged, checked against the hashes below, and git-ignored.
@@ -19,15 +19,6 @@ export const FAMILIES = [
     files: [
       { file: 'Sentient-Extralight.woff2', as: 'sentient-200.woff2', sha256: 'a6d162aa30da7c35a20eed09a8271eebacb3ce114d09b9c109db7730932e8beb' },
       { file: 'Sentient-ExtralightItalic.woff2', as: 'sentient-200-italic.woff2', sha256: 'e657785752f06099f0a57e3eae603a36406477329c60f8655fe31d0c29e54b74' },
-    ],
-  },
-  {
-    slug: 'general-sans',
-    files: [
-      { file: 'GeneralSans-Regular.woff2', as: 'general-sans-400.woff2', sha256: '1336dc6137440a94f87d883bcc3ee26bdbd580606d61e89e6e530757d9328886' },
-      { file: 'GeneralSans-Italic.woff2', as: 'general-sans-400-italic.woff2', sha256: '186b415348302ff7dc244db0805c113f392ab523e59a0b553fb0b861ab19f030' },
-      { file: 'GeneralSans-Medium.woff2', as: 'general-sans-500.woff2', sha256: '0168813e5da4bb7fcbffbe1305cc4932220772ff26c0488c5d62e28f579aa5ae' },
-      { file: 'GeneralSans-Semibold.woff2', as: 'general-sans-600.woff2', sha256: '225c2c18bd1cebdd9c4aedc07201d5a5fd086f44d5418c09bce308a0832ccfcf' },
     ],
   },
 ];
