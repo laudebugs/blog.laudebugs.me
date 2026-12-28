@@ -1,8 +1,8 @@
 /* The article text: the reading column, inline code, callouts, tables and images. Code blocks are in code.css. */
 .prose {
-  /* Karla is the reading font and runs small, so it is set larger than the Lora of the titles. */
+  /* General Sans is the reading font; the titles are Sentient ExtraLight. */
   font-family: var(--font-body);
-  font-size: 1.28rem;
+  font-size: 1.15rem;
   line-height: 1.68;
 }
 
@@ -13,16 +13,24 @@
 .prose h2 {
   margin: 1.8em 0 0.5em;
   font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: 2rem;
+  font-weight: 200;
+  line-height: 1.15;
 }
 
 .prose h3 {
   margin: 1.5em 0 0.4em;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 200;
+  line-height: 1.2;
+}
+
+/* Code in a heading is set smaller so the monospace does not outweigh the ExtraLight title around it. */
+h1 code,
+h2 code,
+h3 code {
+  font-size: 0.8em;
 }
 
 .prose a {
@@ -82,7 +90,7 @@
   margin: 1.3rem 0 1.7rem;
   padding: 14px 18px 15px;
   font-family: var(--font-body);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   line-height: 1.55;
   --callout-ink: var(--tone-d-ink);
   background: color-mix(in srgb, var(--callout-ink) 13%, var(--panel));

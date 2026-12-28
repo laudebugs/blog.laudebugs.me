@@ -22,8 +22,8 @@
   --output-error: #b2502a;
   --output-rule: #d9ccf5;
 
-  --font-serif: "Lora", Georgia, "Times New Roman", serif;
-  --font-body: "Karla", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Sentient", Georgia, "Times New Roman", serif;
+  --font-body: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Code, as opposed to the small-caps labels above, which keep --font-mono. */
   --font-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
