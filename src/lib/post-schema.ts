@@ -19,5 +19,7 @@ export const postSchema = z
     imageOriginalUrl: z.url().optional(),
     /** The page's H1 when it differs from the title, for example because it holds code. Backticks mark code. */
     heading: z.string().optional(),
+    /** The address of the original, for a post first published on another site. The page names it as canonical. */
+    canonicalUrl: z.url({ protocol: /^https$/ }).optional(),
   })
   .strict();

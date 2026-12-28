@@ -21,9 +21,9 @@ describe('moveIndex', () => {
 describe('the search index', () => {
   const out = inject('siteDir');
 
-  it('is built next to the site and holds all 21 posts and nothing else', () => {
+  it('is built next to the site and holds all 22 posts and nothing else', () => {
     expect(existsSync(join(out, 'pagefind/pagefind.js'))).toBe(true);
-    expect(readdirSync(join(out, 'pagefind/fragment')).length).toBe(21);
+    expect(readdirSync(join(out, 'pagefind/fragment')).length).toBe(22);
   });
 
   it('keeps code popups and the Copy button out of the index', () => {

@@ -16,7 +16,7 @@ const { data } = post;
 const toc = headings.filter((heading) => heading.depth === 2);
 ---
 
-<Base title={`${data.title} | Laurence Ininda / blog`} description={data.summary || undefined}>
+<Base title={`${data.title} | Laurence Ininda / blog`} description={data.summary || undefined} canonicalUrl={data.canonicalUrl}>
   <link slot="head" rel="alternate" type="text/markdown" href={`${postPath(post)}.md`} />
   <div class="art">
     <article class="sheet" data-pagefind-body>
@@ -25,6 +25,13 @@ const toc = headings.filter((heading) => heading.depth === 2);
       <p class="by" data-pagefind-ignore>
         by <a href={data.authorLink} rel="noopener noreferrer">{data.author}</a> on {formatDate(data.publishedOn)}
       </p>
+      {
+        data.canonicalUrl && (
+          <p class="by" data-pagefind-ignore>
+            Originally published on <a href={data.canonicalUrl}>{new URL(data.canonicalUrl).hostname}</a>
+          </p>
+        )
+      }
       <span hidden data-pagefind-meta="published">{formatDate(data.publishedOn)}</span>
       {
         data.image && (

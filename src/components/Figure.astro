@@ -1,0 +1,24 @@
+---
+// A line drawing with its caption. The SVG goes into the page itself, not an <img>, so it takes the blog's fonts and
+// colours (src/styles/figures.css) and follows the theme button. The drawings use the `fig-*` classes and no colours.
+interface Props {
+  /** The drawing's path under src/assets/figures/, without `.svg`. */
+  name: string;
+  /** What the drawing shows, for readers who cannot see it. */
+  alt: string;
+  caption: string;
+}
+const { name, alt, caption } = Astro.props;
+const drawings = import.meta.glob<string>('../assets/figures/**/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const drawing = drawings[`../assets/figures/${name}.svg`];
+if (drawing === undefined) throw new Error(`src/assets/figures/${name}.svg, which a Figure names, does not exist`);
+---
+
+<figure class="drawing">
+  <div role="img" aria-label={alt} data-pagefind-ignore set:html={drawing} />
+  <figcaption>{caption}</figcaption>
+</figure>

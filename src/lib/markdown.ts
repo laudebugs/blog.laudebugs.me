@@ -56,6 +56,14 @@ export function postMarkdown(body: string): string {
       continue;
     }
 
+    if (/^<Figure\b/.test(line)) {
+      let tag = line;
+      while (!tag.includes('/>') && i < lines.length - 1) tag += `\n${lines[++i]}`;
+      const attribute = (name: string) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? '';
+      out.push(`_Figure: ${attribute('caption')}. ${attribute('alt')}_`);
+      continue;
+    }
+
     out.push(line);
   }
   return out

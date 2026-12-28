@@ -52,6 +52,17 @@ h3 code {
   height: auto;
 }
 
+.prose figure {
+  margin: 1.6em 0;
+  text-align: center;
+}
+
+.prose figcaption {
+  margin-top: 6px;
+  color: var(--dim);
+  font-size: 0.85em;
+}
+
 .prose blockquote {
   margin: 1.2em 0;
   padding: 2px 18px;

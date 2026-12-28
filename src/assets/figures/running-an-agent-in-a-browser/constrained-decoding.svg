@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 320 270" width="320" height="270" class="fig" data-figure="constrained-decoding">
+<rect x="8" y="8" width="304" height="34" rx="4" class="fig-paper"/>
+<path d="M23.5 17.5 Q21 17.5 21 20" class="fig-line"/>
+<path d="M21 20 L21 22.5" class="fig-line"/>
+<path d="M21 22.5 Q21 25 18.5 25" class="fig-line"/>
+<path d="M18.5 25 Q21 25 21 27.5" class="fig-line"/>
+<path d="M21 27.5 L21 30" class="fig-line"/>
+<path d="M21 30 Q21 32.5 23.5 32.5" class="fig-line"/>
+<path d="M28.5 17.5 Q31 17.5 31 20" class="fig-line"/>
+<path d="M31 20 L31 22.5" class="fig-line"/>
+<path d="M31 22.5 Q31 25 33.5 25" class="fig-line"/>
+<path d="M33.5 25 Q31 25 31 27.5" class="fig-line"/>
+<path d="M31 27.5 L31 30" class="fig-line"/>
+<path d="M31 30 Q31 32.5 28.5 32.5" class="fig-line"/>
+<text x="173" y="29.2" text-anchor="middle" class="fig-text">output so far: {&quot;type&quot;: &quot;</text>
+<text x="160" y="66" text-anchor="middle" class="fig-text">four candidates for the next token</text>
+<rect x="8" y="80" width="104" height="40" rx="4" class="fig-paper fig-paper--accent"/>
+<text x="60" y="104.2" text-anchor="middle" class="fig-text">tool_call</text>
+<rect x="144" y="80" width="168" height="40" rx="4" class="fig-paper fig-paper--accent"/>
+<path d="M155.33 100 L160.33 105 L168.67 95" class="fig-line fig-line--accent"/>
+<text x="241" y="104.2" text-anchor="middle" class="fig-text">allowed</text>
+<path d="M112 100 L137.37 100" class="fig-line"/>
+<path d="M144 100 L136.63 96.88 L136.63 103.12 Z" class="fig-head"/>
+<rect x="8" y="128" width="104" height="40" rx="4" class="fig-paper fig-paper--accent"/>
+<text x="60" y="152.2" text-anchor="middle" class="fig-text">answer</text>
+<rect x="144" y="128" width="168" height="40" rx="4" class="fig-paper fig-paper--accent"/>
+<path d="M155.33 148 L160.33 153 L168.67 143" class="fig-line fig-line--accent"/>
+<text x="241" y="152.2" text-anchor="middle" class="fig-text">allowed</text>
+<path d="M112 148 L137.37 148" class="fig-line"/>
+<path d="M144 148 L136.63 144.88 L136.63 151.12 Z" class="fig-head"/>
+<rect x="8" y="176" width="104" height="40" rx="4" class="fig-paper fig-paper--muted fig-line--dashed"/>
+<text x="60" y="200.2" text-anchor="middle" class="fig-text fig-text--muted">Sure, I can</text>
+<rect x="144" y="176" width="168" height="40" rx="4" class="fig-paper fig-paper--muted fig-line--dashed"/>
+<path d="M156.17 190.17 L167.83 201.83" class="fig-line fig-line--muted"/>
+<path d="M167.83 190.17 L156.17 201.83" class="fig-line fig-line--muted"/>
+<text x="241" y="192.2" text-anchor="middle" class="fig-text fig-text--muted">blocked,</text>
+<text x="241" y="208.2" text-anchor="middle" class="fig-text fig-text--muted">not valid JSON</text>
+<path d="M112 196 L137.37 196" class="fig-line fig-line--muted fig-line--dashed"/>
+<path d="M144 196 L136.63 192.88 L136.63 199.12 Z" class="fig-head--muted"/>
+<rect x="8" y="224" width="104" height="40" rx="4" class="fig-paper fig-paper--muted fig-line--dashed"/>
+<text x="60" y="248.2" text-anchor="middle" class="fig-text fig-text--muted">toolcall</text>
+<rect x="144" y="224" width="168" height="40" rx="4" class="fig-paper fig-paper--muted fig-line--dashed"/>
+<path d="M156.17 238.17 L167.83 249.83" class="fig-line fig-line--muted"/>
+<path d="M167.83 238.17 L156.17 249.83" class="fig-line fig-line--muted"/>
+<text x="241" y="240.2" text-anchor="middle" class="fig-text fig-text--muted">blocked,</text>
+<text x="241" y="256.2" text-anchor="middle" class="fig-text fig-text--muted">not a known type</text>
+<path d="M112 244 L137.37 244" class="fig-line fig-line--muted fig-line--dashed"/>
+<path d="M144 244 L136.63 240.88 L136.63 247.12 Z" class="fig-head--muted"/>
+</svg>

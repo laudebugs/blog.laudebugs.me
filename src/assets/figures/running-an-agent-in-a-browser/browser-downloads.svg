@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 320 392" width="320" height="392" class="fig" data-figure="browser-downloads">
+<rect x="8" y="10" width="128" height="78" rx="4" class="fig-paper"/>
+<path d="M67 29.83 Q63.67 29.83 63.67 26.08" class="fig-line"/>
+<path d="M63.67 26.08 Q63.67 22.75 67.83 22.33" class="fig-line"/>
+<path d="M67.83 22.33 Q69.08 17.75 73.67 17.75" class="fig-line"/>
+<path d="M73.67 17.75 Q77.83 17.75 78.25 22.33" class="fig-line"/>
+<path d="M78.25 22.33 Q80.75 22.75 80.75 26.08" class="fig-line"/>
+<path d="M80.75 26.08 Q80.75 29.83 77.42 29.83" class="fig-line"/>
+<path d="M77.42 29.83 L67 29.83" class="fig-line"/>
+<text x="72" y="50.2" text-anchor="middle" class="fig-text">Cloudflare</text>
+<text x="72" y="66.2" text-anchor="middle" class="fig-text">book and code</text>
+<text x="72" y="82.2" text-anchor="middle" class="fig-text">25 MiB cap</text>
+<rect x="8" y="112" width="128" height="78" rx="4" class="fig-paper"/>
+<path d="M72 117.67 L79.5 121.83 L79.5 130.17 L72 134.33 L64.5 130.17 L64.5 121.83 L72 117.67" class="fig-line"/>
+<path d="M64.5 121.83 L72 126 L79.5 121.83" class="fig-line"/>
+<path d="M72 126 L72 134.33" class="fig-line"/>
+<text x="72" y="152.2" text-anchor="middle" class="fig-text">Hugging Face</text>
+<text x="72" y="168.2" text-anchor="middle" class="fig-text">weights, ~1 GB</text>
+<text x="72" y="184.2" text-anchor="middle" class="fig-text">and chat config</text>
+<rect x="8" y="214" width="128" height="78" rx="4" class="fig-paper"/>
+<path d="M69.08 222.17 Q69.08 223.03 68.47 223.64" class="fig-line"/>
+<path d="M68.47 223.64 Q67.86 224.25 67 224.25" class="fig-line"/>
+<path d="M67 224.25 Q66.14 224.25 65.53 223.64" class="fig-line"/>
+<path d="M65.53 223.64 Q64.92 223.03 64.92 222.17" class="fig-line"/>
+<path d="M64.92 222.17 Q64.92 221.3 65.53 220.69" class="fig-line"/>
+<path d="M65.53 220.69 Q66.14 220.08 67 220.08" class="fig-line"/>
+<path d="M67 220.08 Q67.86 220.08 68.47 220.69" class="fig-line"/>
+<path d="M68.47 220.69 Q69.08 221.3 69.08 222.17" class="fig-line"/>
+<path d="M69.08 233.83 Q69.08 234.7 68.47 235.31" class="fig-line"/>
+<path d="M68.47 235.31 Q67.86 235.92 67 235.92" class="fig-line"/>
+<path d="M67 235.92 Q66.14 235.92 65.53 235.31" class="fig-line"/>
+<path d="M65.53 235.31 Q64.92 234.7 64.92 233.83" class="fig-line"/>
+<path d="M64.92 233.83 Q64.92 232.97 65.53 232.36" class="fig-line"/>
+<path d="M65.53 232.36 Q66.14 231.75 67 231.75" class="fig-line"/>
+<path d="M67 231.75 Q67.86 231.75 68.47 232.36" class="fig-line"/>
+<path d="M68.47 232.36 Q69.08 232.97 69.08 233.83" class="fig-line"/>
+<path d="M79.08 224.67 Q79.08 225.53 78.47 226.14" class="fig-line"/>
+<path d="M78.47 226.14 Q77.86 226.75 77 226.75" class="fig-line"/>
+<path d="M77 226.75 Q76.14 226.75 75.53 226.14" class="fig-line"/>
+<path d="M75.53 226.14 Q74.92 225.53 74.92 224.67" class="fig-line"/>
+<path d="M74.92 224.67 Q74.92 223.8 75.53 223.19" class="fig-line"/>
+<path d="M75.53 223.19 Q76.14 222.58 77 222.58" class="fig-line"/>
+<path d="M77 222.58 Q77.86 222.58 78.47 223.19" class="fig-line"/>
+<path d="M78.47 223.19 Q79.08 223.8 79.08 224.67" class="fig-line"/>
+<path d="M67 224.25 L67 231.75" class="fig-line"/>
+<path d="M77 226.75 Q77 230.5 67 230.5" class="fig-line"/>
+<text x="72" y="254.2" text-anchor="middle" class="fig-text">GitHub</text>
+<text x="72" y="270.2" text-anchor="middle" class="fig-text">compiled .wasm</text>
+<text x="72" y="286.2" text-anchor="middle" class="fig-text">pinned commit</text>
+<rect x="184" y="10" width="128" height="78" rx="4" class="fig-paper"/>
+<path d="M239.67 17.33 L256.33 17.33 L256.33 30.67 L239.67 30.67 L239.67 17.33" class="fig-line"/>
+<path d="M239.67 21.5 L256.33 21.5" class="fig-line"/>
+<circle cx="242.58" cy="19.42" r="0.83" class="fig-head"/>
+<circle cx="245.5" cy="19.42" r="0.83" class="fig-head"/>
+<text x="248" y="50.2" text-anchor="middle" class="fig-text">book page</text>
+<text x="248" y="66.2" text-anchor="middle" class="fig-text">starts the</text>
+<text x="248" y="82.2" text-anchor="middle" class="fig-text">worker on Run</text>
+<rect x="184" y="112" width="128" height="78" rx="4" class="fig-paper fig-paper--accent"/>
+<path d="M254.67 121 Q254.67 122.04 252.71 122.77" class="fig-line fig-line--accent"/>
+<path d="M252.71 122.77 Q250.76 123.5 248 123.5" class="fig-line fig-line--accent"/>
+<path d="M248 123.5 Q245.24 123.5 243.29 122.77" class="fig-line fig-line--accent"/>
+<path d="M243.29 122.77 Q241.33 122.04 241.33 121" class="fig-line fig-line--accent"/>
+<path d="M241.33 121 Q241.33 119.96 243.29 119.23" class="fig-line fig-line--accent"/>
+<path d="M243.29 119.23 Q245.24 118.5 248 118.5" class="fig-line fig-line--accent"/>
+<path d="M248 118.5 Q250.76 118.5 252.71 119.23" class="fig-line fig-line--accent"/>
+<path d="M252.71 119.23 Q254.67 119.96 254.67 121" class="fig-line fig-line--accent"/>
+<path d="M241.33 121 L241.33 131" class="fig-line fig-line--accent"/>
+<path d="M254.67 121 L254.67 131" class="fig-line fig-line--accent"/>
+<path d="M241.33 131 Q248 136 254.67 131" class="fig-line fig-line--accent"/>
+<path d="M241.33 126 Q248 131 254.67 126" class="fig-line fig-line--accent"/>
+<text x="248" y="152.2" text-anchor="middle" class="fig-text">cache</text>
+<text x="248" y="168.2" text-anchor="middle" class="fig-text">webllm/model</text>
+<text x="248" y="184.2" text-anchor="middle" class="fig-text">webllm/config</text>
+<rect x="184" y="214" width="128" height="78" rx="4" class="fig-paper fig-paper--accent"/>
+<path d="M254.67 231 Q254.67 232.04 252.71 232.77" class="fig-line fig-line--accent"/>
+<path d="M252.71 232.77 Q250.76 233.5 248 233.5" class="fig-line fig-line--accent"/>
+<path d="M248 233.5 Q245.24 233.5 243.29 232.77" class="fig-line fig-line--accent"/>
+<path d="M243.29 232.77 Q241.33 232.04 241.33 231" class="fig-line fig-line--accent"/>
+<path d="M241.33 231 Q241.33 229.96 243.29 229.23" class="fig-line fig-line--accent"/>
+<path d="M243.29 229.23 Q245.24 228.5 248 228.5" class="fig-line fig-line--accent"/>
+<path d="M248 228.5 Q250.76 228.5 252.71 229.23" class="fig-line fig-line--accent"/>
+<path d="M252.71 229.23 Q254.67 229.96 254.67 231" class="fig-line fig-line--accent"/>
+<path d="M241.33 231 L241.33 241" class="fig-line fig-line--accent"/>
+<path d="M254.67 231 L254.67 241" class="fig-line fig-line--accent"/>
+<path d="M241.33 241 Q248 246 254.67 241" class="fig-line fig-line--accent"/>
+<path d="M241.33 236 Q248 241 254.67 236" class="fig-line fig-line--accent"/>
+<text x="248" y="262.2" text-anchor="middle" class="fig-text">cache</text>
+<text x="248" y="278.2" text-anchor="middle" class="fig-text">webllm/wasm</text>
+<path d="M136 49 L177.37 49" class="fig-line"/>
+<path d="M184 49 L176.63 45.88 L176.63 52.12 Z" class="fig-head"/>
+<path d="M136 151 L177.37 151" class="fig-line"/>
+<path d="M184 151 L176.63 147.88 L176.63 154.12 Z" class="fig-head"/>
+<path d="M136 253 L177.37 253" class="fig-line"/>
+<path d="M184 253 L176.63 249.88 L176.63 256.12 Z" class="fig-head"/>
+<rect x="8" y="316" width="304" height="46" rx="4" class="fig-paper"/>
+<path d="M35.85 337.47 L38.44 337.9 L38.44 340.1 L35.85 340.53 L34.63 343.47 L36.16 345.61 L34.61 347.16 L32.47 345.63 L29.53 346.85 L29.1 349.44 L26.9 349.44 L26.47 346.85 L23.53 345.63 L21.39 347.16 L19.84 345.61 L21.37 343.47 L20.15 340.53 L17.56 340.1 L17.56 337.9 L20.15 337.47 L21.37 334.53 L19.84 332.39 L21.39 330.84 L23.53 332.37 L26.47 331.15 L26.9 328.56 L29.1 328.56 L29.53 331.15 L32.47 332.37 L34.61 330.84 L36.16 332.39 L34.63 334.53 L35.85 337.47" class="fig-line"/>
+<path d="M31 339 Q31 340.24 30.12 341.12" class="fig-line"/>
+<path d="M30.12 341.12 Q29.24 342 28 342" class="fig-line"/>
+<path d="M28 342 Q26.76 342 25.88 341.12" class="fig-line"/>
+<path d="M25.88 341.12 Q25 340.24 25 339" class="fig-line"/>
+<path d="M25 339 Q25 337.76 25.88 336.88" class="fig-line"/>
+<path d="M25.88 336.88 Q26.76 336 28 336" class="fig-line"/>
+<path d="M28 336 Q29.24 336 30.12 336.88" class="fig-line"/>
+<path d="M30.12 336.88 Q31 337.76 31 339" class="fig-line"/>
+<text x="175" y="335.2" text-anchor="middle" class="fig-text">Web Worker reads all three caches</text>
+<text x="175" y="351.2" text-anchor="middle" class="fig-text">and runs the model</text>
+<path d="M248 292 L248 309.37" class="fig-line"/>
+<path d="M248 316 L251.12 308.63 L244.88 308.63 Z" class="fig-head"/>
+<text x="160" y="384" text-anchor="middle" class="fig-text">SHA-384 checks: config, tokenizer, library</text>
+</svg>
