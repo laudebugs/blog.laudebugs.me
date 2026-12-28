@@ -18,6 +18,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
 
 <Base title={`${data.title} | Laurence Ininda / blog`} description={data.summary || undefined} canonicalUrl={data.canonicalUrl}>
   <link slot="head" rel="alternate" type="text/markdown" href={`${postPath(post)}.md`} />
+  <div class="progress" data-progress hidden aria-hidden="true"></div>
   <div class="art">
     <article class="sheet" data-pagefind-body>
       <p class="mono kicker" data-pagefind-ignore>{data.tags[0] ?? 'post'}</p>
@@ -95,12 +96,27 @@ const toc = headings.filter((heading) => heading.depth === 2);
 
 <script>
   import { initCodeCopy } from '../scripts/copy-code';
+  import { initReadingProgress } from '../scripts/reading-progress';
   import { initTwoslashPopups } from '../scripts/twoslash-popup';
   initCodeCopy();
   initTwoslashPopups();
+  initReadingProgress();
 </script>
 
 <style>
+  /* The bar is shown by the script, so a reader without it sees nothing. */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
   .art {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 220px;
@@ -234,8 +250,13 @@ const toc = headings.filter((heading) => heading.depth === 2);
     text-decoration: none;
   }
 
-  .toc a:hover {
+  .toc a:hover,
+  .toc a[aria-current] {
     color: var(--accent);
+  }
+
+  .toc a[aria-current] {
+    font-weight: 600;
   }
 
   @media (max-width: 860px) {
