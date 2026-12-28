@@ -1,7 +1,7 @@
 ---
 title: 'Can a Browser Tab Run an Agent Loop?'
 publishedOn: '2026-12-28'
-summary: 'We put a small model in a browser tab, with no server, and tested whether it can drive an agent loop. Qwen3 1.7B finished 94 of 95 runs, but seven of the nine models we tried fell short.'
+summary: "LLMs and browsers are getting more and more capable. And perhaps one day, they’ll be good enough and small enough to run in a web browser and enhance the user experience."
 slug: 'running-an-agent-in-a-browser'
 canonicalUrl: 'https://buildanagent.fyi/blog/running-an-agent-in-a-browser/'
 tags: ['ai agents', 'webgpu', 'typescript']
@@ -11,7 +11,7 @@ import Figure from '../../../components/Figure.astro';
 
 To build online live examples for our textbook on [building an AI agent](https://manual.buildanagent.fyi/), we run an LLM inside of a browser so readers can run its code examples against a model on their own computer.
 
-In this article, we elaborate more on how a model can run in a tab, why we chose WebLLM, and how we built the bridge that lets small models call tools.
+In this article, we explain how a model can run in a tab, why we chose WebLLM, and how we built the bridge that lets small models call tools.
 
 ## A model runs in a tab on the reader’s GPU
 
@@ -50,8 +50,8 @@ On a device that is low on storage, a browser evicts a whole origin (the website
 
 For a runtime in the browser, we set four requirements for a good user experience:
 
-1. Generating text shouldn’t freeze the page, so the runtime had to run off the page’s main thread, in a Web Worker.
-2. The runtime had to speak the [OpenAI chat API](https://platform.openai.com/docs/api-reference/chat), so our gateway (the part of our SDK that sends each model request) could post to it without changes.
+1. Generating model responses shouldn’t freeze the page. Therefore, the runtime had to run off the page’s main thread, in a Web Worker.
+2. The runtime had to speak the [OpenAI chat API](https://platform.openai.com/docs/api-reference/chat), which many AI SDKs support, so that the code we write can also run with other OpenAI-compatible SDKs.
 3. The runtime’s licence had to be a permissive open-source licence such as Apache-2.0 or MIT, with no fee or separate licence for production use.
 4. The runtime had to support tool calling, because every chapter’s agent loop calls tools.
 
@@ -71,7 +71,7 @@ On a server, a runtime such as [vLLM](https://github.com/vllm-project/vllm) or [
 
 Each runtime also exposes an interface (API) that SDKs use to send requests to the model. WebLLM speaks the [OpenAI chat API](https://platform.openai.com/docs/api-reference/chat), so the [`@buildanagent`](https://github.com/laudebugs/buildanagent) SDK and other OpenAI-compatible SDKs can send requests to it unchanged.
 
-**We compared three runtimes** as of November 2026: WebLLM, Chrome’s Prompt API and Transformers.js.
+**We compared three runtimes** as of November 2026: [WebLLM](https://github.com/mlc-ai/web-llm), [Chrome’s Prompt API](https://developer.chrome.com/docs/ai/prompt-api) and [Transformers.js](https://huggingface.co/docs/transformers.js/index).
 
 Chrome’s [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) lets a page send requests to the browser’s built-in model and get replies. But it doesn’t speak the OpenAI chat API, and Chrome’s guide documents no tool calling, although the [API’s proposal](https://github.com/webmachinelearning/prompt-api#tool-use) describes it. We’d have had to build a bridge for each. Transformers.js supports tool calling, but it doesn’t speak the OpenAI chat API either.
 
@@ -309,11 +309,13 @@ When we ran the listings against one, a listing stopped with “the request is m
 
 We fixed the failures. A listing now runs to its end even when the model makes one of these mistakes.
 
-## Postscript
+## Browsers are capable
 
 A browser tab **can** run an agent loop, provided the model can call tools reliably. Seven of the nine models we tested fell short of our pass mark, and the way we wrote the bridge may have held some of them back from performing better than they did.
 
-To see the live examples, open any chapter of the [manual](https://manual.buildanagent.fyi/call-workflow-loop/), press Try it on a listing, and choose Qwen3 1.7B on a computer. The first run downloads about 1 GB, and later runs start from the browser’s cache.
+Perhaps some day we will have smaller and more capable models that can run locally enough to be useful. Our use case was an online textbook with live examples. But I can foresee small local models being useful where the internet is slow, or where a top-of-the-line model is more than the task needs.
+
+To see the examples live, open any chapter of the [manual](https://manual.buildanagent.fyi/call-workflow-loop/), press Try it on a listing, and choose Qwen3 1.7B on a computer. The first run downloads about 1 GB, and later runs start from the browser’s cache.
 
 [^weights]: Weights are the numbers a model learned in training. Qwen3 1.7B has about 2 billion of them: its model card says 1.7 billion, and Hugging Face counts 2.03 billion in the files.
 
