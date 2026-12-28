@@ -5,6 +5,8 @@ import { join } from 'node:path';
 
 /** One real build of the site into a temporary folder. */
 export function buildSite(): string {
+  // The fonts are not in the repository (their licence forbids it); this fetches them if they are missing.
+  execFileSync('node', ['scripts/fetch-fonts.mjs'], { stdio: 'pipe' });
   const out = mkdtempSync(join(tmpdir(), 'blog-build-'));
   execFileSync('pnpm', ['exec', 'astro', 'build', '--outDir', out], {
     env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
