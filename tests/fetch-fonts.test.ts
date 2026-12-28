@@ -50,10 +50,10 @@ describe('fetch-fonts', () => {
     expect(isPresent(family, tempDir())).toBe(false);
   });
 
-  it('pins the six files the stylesheet loads', () => {
+  it('pins the Sentient files the stylesheet loads', () => {
     const names = FAMILIES.flatMap((f: { files: { as: string }[] }) => f.files.map((file) => file.as)).sort();
     const css = readFileSync('src/styles/fonts.css', 'utf8');
     for (const name of names) expect(css, name).toContain(name);
-    expect(names).toHaveLength(6);
+    expect(names).toHaveLength(2);
   });
 });

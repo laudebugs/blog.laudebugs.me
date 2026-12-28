@@ -22,7 +22,7 @@
 | `pnpm preview` | Serves `dist/` |
 | `pnpm check` | Biome, `astro check --tsconfig tsconfig.site.json`, `tsc -p tsconfig.site.json` |
 | `pnpm test` | Vitest (its global setup also downloads the fonts if missing, so the first run needs network access) |
-| `node scripts/fetch-fonts.mjs` | Downloads Sentient and General Sans from Fontshare into `src/assets/fonts`, checks each file against its pinned hash, and does nothing when they are already there. `dev`, `build` and the tests run it for you |
+| `node scripts/fetch-fonts.mjs` | Downloads Sentient from Fontshare into `src/assets/fonts`, checks each file against its pinned hash, and does nothing when they are already there. `dev`, `build` and the tests run it for you |
 
 Astro's anonymous telemetry is switched off in these scripts.
 

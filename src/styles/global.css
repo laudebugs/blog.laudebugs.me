@@ -17,6 +17,7 @@ body {
   flex-direction: column;
   color: var(--ink);
   font-family: var(--font-body);
+  font-weight: 200;
   font-size: 1.1rem;
   line-height: 1.6;
   /* Never fake a bold or italic: Sentient ships ExtraLight only, so a heavier weight must not be drawn by smearing it. */
@@ -37,6 +38,12 @@ body {
 main {
   flex: 1;
   padding-bottom: 40px;
+}
+
+/* Bold is semibold: `bolder` from ExtraLight would only reach 400, which barely shows. */
+b,
+strong {
+  font-weight: 600;
 }
 
 h1,
