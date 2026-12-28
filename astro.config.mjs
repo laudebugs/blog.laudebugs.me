@@ -8,6 +8,7 @@ import { defineConfig } from 'astro/config';
 import remarkDirective from 'remark-directive';
 import { codeFrame } from './src/plugins/code-frame.mjs';
 import { codeTheme } from './src/plugins/code-theme.mjs';
+import { rehypeTableWrap } from './src/plugins/rehype-table-wrap.mjs';
 import { remarkCallouts } from './src/plugins/remark-callouts.mjs';
 
 // The blog is a static site. `site` is the production origin; previews override it with ASTRO_SITE.
@@ -26,7 +27,7 @@ export default defineConfig({
   markdown: {
     // Astro 7's default processor runs no remark or rehype plugins, so the posts use `unified()`.
     // Shiki is configured here, not in `unified()`.
-    processor: unified({ remarkPlugins: [remarkDirective, remarkCallouts] }),
+    processor: unified({ remarkPlugins: [remarkDirective, remarkCallouts], rehypePlugins: [rehypeTableWrap] }),
     // Code blocks: focus and highlight notation, twoslash type popovers for blocks marked `twoslash`,
     // and the frame with its label and Copy button.
     shikiConfig: {

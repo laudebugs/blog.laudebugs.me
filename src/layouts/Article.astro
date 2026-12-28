@@ -192,9 +192,15 @@ const toc = headings.filter((heading) => heading.depth === 2);
   .toc {
     position: sticky;
     top: 24px;
+    /* A long list scrolls inside the rail instead of running off the bottom of the screen. */
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 18px 20px;
     font-family: var(--font-body);
     font-size: 1.05rem;
     line-height: 1.4;
+    /* The same panel as the article, so the contents stay readable over the graph paper. */
+    background: var(--panel);
   }
 
   .toc p {
