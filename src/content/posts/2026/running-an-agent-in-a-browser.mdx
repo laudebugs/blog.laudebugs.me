@@ -147,9 +147,15 @@ That gap was tool calling for Qwen3. As of the latest [WebLLM](https://webllm.ml
 
 So we built our own tool-call bridge to close that gap.
 
-## WebLLM downloads a model in three parts
+## The three parts WebLLM downloads to run a model
 
-WebLLM fetches a model in three parts, the weights, a chat config and a compiled library, and caches each one separately. It runs the model in a Web Worker that we start only when the reader picks a local model and clicks the Run button. So a page that never runs the examples that call the model downloads nothing.
+To run a model, WebLLM needs its weights, a chat config and a compiled library. It caches each one separately. It runs the model in a Web Worker that we start only when the reader picks a local model and clicks the Run button. So a page that never runs the examples that call the model downloads nothing.
+
+Each part does a different job:
+
+- **The weights** are the numbers the model learned in training. The runtime multiplies them to pick each next token.
+- **The chat config** tells WebLLM how to format a chat for this model and which default settings to use, such as the temperature.
+- **The compiled library** is the code that runs the weights on the GPU, built for this model’s size and precision.
 
 | Part | What it holds | Cache |
 | --- | --- | --- |
