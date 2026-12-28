@@ -18,6 +18,13 @@ describe('postMarkdown', () => {
     expect(md).toBe('Before\n\n_An interactive example is on the web version of this post._\n\nAfter');
   });
 
+  it('replaces a Figure with its caption and its alt text', () => {
+    const md = postMarkdown(
+      'Before\n\n<Figure\n  name="a/b"\n  alt="A leads to B."\n  caption="The path"\n/>\n\nAfter',
+    );
+    expect(md).toBe('Before\n\n_Figure: The path. A leads to B._\n\nAfter');
+  });
+
   it('keeps a code fence inside a callout in the quote', () => {
     const md = postMarkdown(
       '<Callout type="tip">\nTry this:\n```ts\nconst a = 1;\n\nconst b = 2;\n```\n</Callout>\n\nAfter.',

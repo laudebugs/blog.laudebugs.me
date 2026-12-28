@@ -14,6 +14,7 @@ One line per top-level path: what it is, and which ADR explains it. Keep long ex
 | `wrangler.jsonc`, `public/_headers`, `scripts/parity.mjs`, `scripts/cloudflare-create-tokens.sh` | Cloudflare static-assets config, cache and security headers, the old-address parity check, and the script that makes the scoped deploy token (see the migration guide) |
 | `pagefind.yml` | What the search index leaves out (code popups, code frame labels); the article body is marked `data-pagefind-body` in `src/layouts/Article.astro` |
 | `examples/` | Tested examples: `<name>.ts` is a plain script (no imports) that prints with `console.log`, and `<name>.out.txt` is the output it must print. `tests/examples.test.ts` runs each one and compares; `tsc` type-checks them; a post shows one with `<Example file="<name>.ts" />` |
+| `src/assets/figures/` | The posts' line drawings, one folder per post. `components/Figure.astro` puts one in the page, and `styles/figures.css` gives it the blog's fonts and colours |
 | `public/` | Icons and favicon (from `docs/design/logo`), `assets/post-covers/` and `assets/images/` |
 | `fixtures/` | Test inputs: the address of every post |
 | `tests/` | Vitest tests: the theme logic and one real build of the site |

@@ -1,0 +1,70 @@
+/* The line drawings that Figure.astro puts in the page. Every colour is a token, so they follow the theme button. */
+.drawing svg {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+
+.drawing .fig-text {
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.drawing .fig-text--heading {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.drawing .fig-text--muted {
+  fill: var(--dim);
+}
+
+.drawing .fig-text--accent,
+.drawing .fig-head--accent,
+.drawing .fig-terracotta {
+  fill: var(--accent);
+}
+
+.drawing .fig-line {
+  fill: none;
+  stroke: var(--tone-a-ink);
+  stroke-width: 1.75;
+}
+
+.drawing .fig-line--accent {
+  stroke: var(--accent);
+}
+
+.drawing .fig-line--muted {
+  stroke: var(--dim);
+}
+
+.drawing .fig-line--dashed {
+  stroke-dasharray: 5 4;
+}
+
+.drawing .fig-paper {
+  fill: color-mix(in srgb, var(--tone-a) 35%, var(--panel));
+  stroke: var(--tone-a-ink);
+  stroke-width: 1.25;
+}
+
+.drawing .fig-paper--muted {
+  fill: var(--panel);
+  stroke: var(--dim);
+}
+
+.drawing .fig-paper--accent {
+  fill: color-mix(in srgb, var(--mark) 45%, var(--panel));
+  stroke: var(--accent);
+}
+
+.drawing .fig-head {
+  fill: var(--tone-a-ink);
+}
+
+.drawing .fig-head--muted {
+  fill: var(--dim);
+}

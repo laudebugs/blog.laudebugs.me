@@ -7,16 +7,21 @@ canonicalUrl: 'https://buildanagent.fyi/blog/running-an-agent-in-a-browser/'
 tags: ['ai agents', 'webgpu', 'typescript']
 ---
 
-A small model can run in a browser tab, with no server behind it, and drive an agent loop. We built that setup for our online textbook on building an AI agent, so readers can run its code examples against a model on their own computer. Choosing the model mattered most: only two of the nine we tried passed our test. This article explains how a model runs in a tab, why we chose WebLLM, how we built the bridge that lets small models call tools, and how we keep the model apart from the code that calls it.
+import Figure from '../../../components/Figure.astro';
+
+A small model can run in a browser tab, with no server behind it, and drive an agent loop. We built that setup for our online textbook on building an AI agent, so readers can run its code examples against a model on their own computer.
+
+Choosing the model mattered most: only two of the nine we tried passed our test. This article explains how a model runs in a tab, why we chose WebLLM, how we built the bridge that lets small models call tools, and how we keep the model apart from the code that calls it.
 
 ## A model runs in a tab on the reader’s GPU
 
 In the browser, a model runs by borrowing the reader’s graphics card. [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) gives a page access to the GPU’s compute shaders, and WebAssembly runs the code that drives them. The model’s weights sit in GPU memory while it runs, so GPU memory, not speed, sets the first limit. If the weights don’t fit, the model won’t run at all. In [WebLLM](https://github.com/mlc-ai/web-llm)’s [estimates](https://github.com/mlc-ai/web-llm/blob/main/src/config.ts), Qwen3 1.7B asks for about 2 GB of GPU memory while Qwen3 4B asks for about 3.4 GB of GPU memory.
 
-<figure>
-  <img src="/assets/images/running-an-agent-in-a-browser/gpu-memory.svg" alt="The page code drives the reader's GPU through WebGPU, and the model runs only if its weights fit in GPU memory: Qwen3 1.7B needs about 2 GB and Qwen3 4B about 3.4 GB." />
-  <figcaption>The model in GPU memory</figcaption>
-</figure>
+<Figure
+  name="running-an-agent-in-a-browser/gpu-memory"
+  alt="The page code drives the reader's GPU through WebGPU, and the model runs only if its weights fit in GPU memory: Qwen3 1.7B needs about 2 GB and Qwen3 4B about 3.4 GB."
+  caption="The model in GPU memory"
+/>
 
 The web page’s code drives the GPU through WebGPU, and the weights must fit in GPU memory first.
 
@@ -58,10 +63,11 @@ A model is a file of weights[^weights], and something must use those weights to 
 
 On a server, a runtime such as [vLLM](https://github.com/vllm-project/vllm) or [llama.cpp](https://github.com/ggml-org/llama.cpp) does this work. A tab has no server, so an in-browser runtime must ship as JavaScript and WebAssembly and reach the GPU through WebGPU.
 
-<figure>
-  <img src="/assets/images/running-an-agent-in-a-browser/runtime-homes.svg" alt="A prompt reaches a GPU through a runtime in both places: a server runs vLLM or llama.cpp, while a tab runs JavaScript and WebAssembly and reaches the reader's GPU through WebGPU." />
-  <figcaption>Same job, different home</figcaption>
-</figure>
+<Figure
+  name="running-an-agent-in-a-browser/runtime-homes"
+  alt="A prompt reaches a GPU through a runtime in both places: a server runs vLLM or llama.cpp, while a tab runs JavaScript and WebAssembly and reaches the reader's GPU through WebGPU."
+  caption="Same job, different home"
+/>
 
 Each runtime also exposes an interface (API) that SDKs use to send requests to the model. WebLLM speaks the [OpenAI chat API](https://platform.openai.com/docs/api-reference/chat), so the [`@buildanagent`](https://github.com/laudebugs/buildanagent) SDK and other OpenAI-compatible SDKs can send requests to it unchanged.
 
@@ -161,10 +167,11 @@ The unquantized weights alone would need about 4 GB of GPU memory, more than man
 
 WebLLM fetches the weights from Hugging Face and the compiled library, the `.wasm` file that runs the model on the GPU, from [MLC’s GitHub repository](https://github.com/mlc-ai/binary-mlc-llm-libs). We pin the library to one commit, and each model carries SHA-384 hashes of its chat config, its tokenizer and its library, which WebLLM checks after each download.
 
-<figure>
-  <img src="/assets/images/running-an-agent-in-a-browser/browser-downloads.svg" alt="Only the book comes from Cloudflare. The weights and chat config come from Hugging Face into two caches, the compiled library comes from GitHub into a third, and one Web Worker reads the caches to run the model." />
-  <figcaption>Where each download comes from</figcaption>
-</figure>
+<Figure
+  name="running-an-agent-in-a-browser/browser-downloads"
+  alt="Only the book comes from Cloudflare. The weights and chat config come from Hugging Face into two caches, the compiled library comes from GitHub into a third, and one Web Worker reads the caches to run the model."
+  caption="Where each download comes from"
+/>
 
 The book itself is served from Cloudflare. WebLLM has no hash for the weight files, so it can’t check them.
 
@@ -176,10 +183,11 @@ Small models are poor at formatting. Asked for JSON, a model under 2 billion par
 
 The model itself knows nothing of the grammar; the runtime imposes it from outside.
 
-<figure>
-  <img src="/assets/images/running-an-agent-in-a-browser/constrained-decoding.svg" alt="After the output so far, the grammar allows tool_call and answer as the next token, and blocks Sure, I can and toolcall." />
-  <figcaption>One step of constrained decoding</figcaption>
-</figure>
+<Figure
+  name="running-an-agent-in-a-browser/constrained-decoding"
+  alt="After the output so far, the grammar allows tool_call and answer as the next token, and blocks Sure, I can and toolcall."
+  caption="One step of constrained decoding"
+/>
 
 At each step the model proposes tokens and the grammar strikes any that would break the shape. Prose or a misspelled type never reaches the output.
 
@@ -247,17 +255,18 @@ export function askWithSchema(
 
 The grammar then holds the model to a known tool and to arguments of the right shape. The bridge then maps the parsed response object to an OpenAI tool call, so the agent code never learns that the call began as text. The mapping is safe because the grammar fixes the shape of every reply: it is one of the envelopes the bridge expects, unless the output limit cuts it short.
 
-<figure>
-  <img src="/assets/images/running-an-agent-in-a-browser/bridge-round-trip.svg" alt="Going out, the bridge turns the request's tools into a prompt and a schema for WebLLM's JSON mode. Coming back, it turns the model's JSON text into the tool_calls that the agent code reads." />
-  <figcaption>The bridge in both directions</figcaption>
-</figure>
+<Figure
+  name="running-an-agent-in-a-browser/bridge-round-trip"
+  alt="Going out, the bridge turns the request's tools into a prompt and a schema for WebLLM's JSON mode. Coming back, it turns the model's JSON text into the tool_calls that the agent code reads."
+  caption="The bridge in both directions"
+/>
 
 When the agent sends a request, the bridge writes the tools we define into the system prompt and builds a schema from them. The model replies in JSON text, and the bridge translates that text into the OpenAI format our agent code reads. In the recorded run above, the model first asked for the `weather` tool, so the bridge passed the agent a tool call to run. Once the model had the result, it wrote its final answer, and the bridge passed on only the sentence inside: “The weather in Lisbon is 21°C.”
 
 ## Three gotchas to account for
 
 - **Thinking breaks JSON mode.** A model’s `<think>` block isn’t valid JSON, so the bridge turns thinking off. But WebLLM 0.2.89 answers that switch by writing an empty `<think>` block into the reply, even for models that never think, so the bridge sends the switch only to models that support thinking.
-- **The engine forgets the conversation between requests.** The bridge resends the whole history each time. It rewrites the model’s earlier turns as envelopes and wraps tool results in `<tool_response>` tags.
+- **Every request carries the whole conversation.** The bridge resends the whole history each time. It rewrites the model’s earlier turns as envelopes and wraps tool results in `<tool_response>` tags.
 - **The grammar does not replace the parser.** An output limit can cut a constrained reply short, so the parser still checks every envelope and returns anything malformed as text flagged unparseable. The SDK then checks each call’s arguments against the tool’s schema, as it does with a hosted model.
 
 A fetch shim, a function that stands in for a network request, joins the pieces. The SDK’s gateway posts to `/chat/completions`, and the shim answers that one endpoint in the server-sent-event format a hosted model uses, from the model in the page. The listings run unchanged.
@@ -306,6 +315,8 @@ A browser tab can run an agent loop, provided the model can call tools reliably.
 
 To watch one run, open any chapter of the [manual](https://manual.buildanagent.fyi/call-workflow-loop/), press Try it on a listing, and choose Qwen3 1.7B on a computer. The first run downloads about 1 GB, and later runs start from the browser’s cache.
 
-[^weights]: Weights are the numbers a model learned in training. Qwen3 1.7B has about 2 billion of them: its model card says 1.7 billion, and Hugging Face counts 2.03 billion in the files. To produce a token, the runtime turns the text so far into vectors and multiplies them by the weight matrices, layer after layer, until it has a score for every possible next token. It picks one, appends it and repeats. Training tuned the weights so these scores predict good text; the runtime only reads them. A quantized build such as `q4f16_1` stores each weight in about 4 bits, so about 2 billion weights fit in roughly 1 GB.
+[^weights]: Weights are the numbers a model learned in training. Qwen3 1.7B has about 2 billion of them: its model card says 1.7 billion, and Hugging Face counts 2.03 billion in the files.
+
+    To produce a token, the runtime turns the text so far into vectors and multiplies them by the weight matrices, layer after layer, until it has a score for every possible next token. It picks one, appends it and repeats. Training tuned the weights so these scores predict good text; the runtime only reads them. A quantized build such as `q4f16_1` stores each weight in about 4 bits, so about 2 billion weights fit in roughly 1 GB.
 
 [^shards]: Shards are the pieces a model’s weights are split into, the `params_shard_N.bin` files. Instead of one 1 GB file, Qwen3 1.7B ships as many smaller ones, the largest about 156 MB. Smaller pieces download in parallel, cache one by one and, after a dropped connection, leave only the unfinished pieces to fetch. `tensor-cache.json` maps each tensor to the shard that holds it.

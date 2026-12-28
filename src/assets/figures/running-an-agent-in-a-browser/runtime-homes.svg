@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 320 282" width="320" height="282" class="fig" data-figure="runtime-homes">
+<path d="M25.3 7.5 L40.3 7.5 L40.3 13.33 L25.3 13.33 L25.3 7.5" class="fig-line"/>
+<path d="M25.3 16.67 L40.3 16.67 L40.3 22.5 L25.3 22.5 L25.3 16.67" class="fig-line"/>
+<circle cx="28.63" cy="10.42" r="1.17" class="fig-head"/>
+<circle cx="28.63" cy="19.58" r="1.17" class="fig-head"/>
+<path d="M31.97 10.42 L36.97 10.42" class="fig-line"/>
+<path d="M31.97 19.58 L36.97 19.58" class="fig-line"/>
+<text x="48.8" y="20" class="fig-text fig-text--heading">On a server</text>
+<rect x="8" y="32" width="148" height="36" rx="4" class="fig-paper"/>
+<path d="M19.33 45.83 L24.33 50 L19.33 54.17" class="fig-line"/>
+<path d="M26 55 L32.67 55" class="fig-line"/>
+<text x="95" y="54.2" text-anchor="middle" class="fig-text">prompt</text>
+<rect x="8" y="96" width="148" height="84" rx="4" class="fig-paper"/>
+<path d="M78.67 116 L73.67 121 L78.67 126" class="fig-line"/>
+<path d="M85.33 116 L90.33 121 L85.33 126" class="fig-line"/>
+<path d="M83.67 114.33 L80.33 127.67" class="fig-line"/>
+<text x="82" y="147.2" text-anchor="middle" class="fig-text">vLLM or llama.cpp</text>
+<text x="82" y="163.2" text-anchor="middle" class="fig-text">loads the weights</text>
+<rect x="8" y="208" width="148" height="66" rx="4" class="fig-paper"/>
+<path d="M77 227 L87 227 L87 237 L77 237 L77 227" class="fig-line"/>
+<path d="M80.33 230.33 L83.67 230.33 L83.67 233.67 L80.33 233.67 L80.33 230.33" class="fig-line"/>
+<path d="M79.92 223.67 L79.92 227" class="fig-line"/>
+<path d="M79.92 237 L79.92 240.33" class="fig-line"/>
+<path d="M73.67 229.92 L77 229.92" class="fig-line"/>
+<path d="M87 229.92 L90.33 229.92" class="fig-line"/>
+<path d="M84.08 223.67 L84.08 227" class="fig-line"/>
+<path d="M84.08 237 L84.08 240.33" class="fig-line"/>
+<path d="M73.67 234.08 L77 234.08" class="fig-line"/>
+<path d="M87 234.08 L90.33 234.08" class="fig-line"/>
+<text x="82" y="258.2" text-anchor="middle" class="fig-text">server GPU</text>
+<path d="M82 68 L82 89.37" class="fig-line"/>
+<path d="M82 96 L85.12 88.63 L78.88 88.63 Z" class="fig-head"/>
+<path d="M82 180 L82 201.37" class="fig-line"/>
+<path d="M82 208 L85.12 200.63 L78.88 200.63 Z" class="fig-head"/>
+<path d="M193.07 8.33 L209.73 8.33 L209.73 21.67 L193.07 21.67 L193.07 8.33" class="fig-line fig-line--accent"/>
+<path d="M193.07 12.5 L209.73 12.5" class="fig-line fig-line--accent"/>
+<circle cx="195.98" cy="10.42" r="0.83" class="fig-terracotta"/>
+<circle cx="198.9" cy="10.42" r="0.83" class="fig-terracotta"/>
+<text x="217.4" y="20" class="fig-text fig-text--heading">In a tab</text>
+<rect x="164" y="32" width="148" height="36" rx="4" class="fig-paper"/>
+<path d="M175.33 45.83 L180.33 50 L175.33 54.17" class="fig-line"/>
+<path d="M182 55 L188.67 55" class="fig-line"/>
+<text x="251" y="54.2" text-anchor="middle" class="fig-text">prompt</text>
+<rect x="164" y="96" width="148" height="84" rx="4" class="fig-paper fig-paper--accent"/>
+<path d="M234.67 108 L229.67 113 L234.67 118" class="fig-line fig-line--accent"/>
+<path d="M241.33 108 L246.33 113 L241.33 118" class="fig-line fig-line--accent"/>
+<path d="M239.67 106.33 L236.33 119.67" class="fig-line fig-line--accent"/>
+<text x="238" y="139.2" text-anchor="middle" class="fig-text">JavaScript and</text>
+<text x="238" y="155.2" text-anchor="middle" class="fig-text">WebAssembly</text>
+<text x="238" y="171.2" text-anchor="middle" class="fig-text">load the weights</text>
+<rect x="164" y="208" width="148" height="66" rx="4" class="fig-paper fig-paper--accent"/>
+<path d="M233 219 L243 219 L243 229 L233 229 L233 219" class="fig-line fig-line--accent"/>
+<path d="M236.33 222.33 L239.67 222.33 L239.67 225.67 L236.33 225.67 L236.33 222.33" class="fig-line fig-line--accent"/>
+<path d="M235.92 215.67 L235.92 219" class="fig-line fig-line--accent"/>
+<path d="M235.92 229 L235.92 232.33" class="fig-line fig-line--accent"/>
+<path d="M229.67 221.92 L233 221.92" class="fig-line fig-line--accent"/>
+<path d="M243 221.92 L246.33 221.92" class="fig-line fig-line--accent"/>
+<path d="M240.08 215.67 L240.08 219" class="fig-line fig-line--accent"/>
+<path d="M240.08 229 L240.08 232.33" class="fig-line fig-line--accent"/>
+<path d="M229.67 226.08 L233 226.08" class="fig-line fig-line--accent"/>
+<path d="M243 226.08 L246.33 226.08" class="fig-line fig-line--accent"/>
+<text x="238" y="250.2" text-anchor="middle" class="fig-text">reader's GPU</text>
+<text x="238" y="266.2" text-anchor="middle" class="fig-text">through WebGPU</text>
+<path d="M238 68 L238 89.37" class="fig-line"/>
+<path d="M238 96 L241.12 88.63 L234.88 88.63 Z" class="fig-head"/>
+<path d="M238 180 L238 201.37" class="fig-line"/>
+<path d="M238 208 L241.12 200.63 L234.88 200.63 Z" class="fig-head"/>
+</svg>

@@ -92,6 +92,15 @@ describe('a post first published on another site', () => {
     expect(page(`${crossPost.slice(1)}.md`)).toContain(`_Originally published at ${original}_`);
   });
 
+  it('draws its figures in the page with no colour of their own, so they follow the theme', () => {
+    const drawings = html().match(/<figure class="drawing"[\s\S]*?<\/figure>/g) ?? [];
+    expect(drawings).toHaveLength(5);
+    for (const drawing of drawings) {
+      expect(drawing).toMatch(/role="img" aria-label="[^"]+"/);
+      expect(drawing).not.toMatch(/<style|#[0-9a-f]{3,6}\b|(?:fill|stroke)="(?!none)/);
+    }
+  });
+
   it('is left out of the sitemap', () => {
     expect(page('sitemap-0.xml')).not.toContain(crossPost);
   });

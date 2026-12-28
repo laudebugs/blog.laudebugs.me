@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 320 372" width="320" height="372" class="fig" data-figure="bridge-round-trip">
+<text x="78" y="16" text-anchor="middle" class="fig-text fig-text--heading">out</text>
+<text x="242" y="16" text-anchor="middle" class="fig-text fig-text--heading">back</text>
+<rect x="8" y="28" width="140" height="96" rx="4" class="fig-paper"/>
+<path d="M71.33 47.67 L84.67 47.67 L84.67 57.67 L71.33 57.67 L71.33 47.67" class="fig-line"/>
+<path d="M78 47.67 L78 44.33" class="fig-line"/>
+<circle cx="78" cy="43.5" r="1.25" class="fig-head"/>
+<circle cx="75.5" cy="51.83" r="1.17" class="fig-head"/>
+<circle cx="80.5" cy="51.83" r="1.17" class="fig-head"/>
+<path d="M75.5 55.17 L80.5 55.17" class="fig-line"/>
+<text x="78" y="77.2" text-anchor="middle" class="fig-text">agent code</text>
+<text x="78" y="93.2" text-anchor="middle" class="fig-text">sends a request</text>
+<text x="78" y="109.2" text-anchor="middle" class="fig-text">with tools</text>
+<rect x="8" y="148" width="140" height="96" rx="4" class="fig-paper fig-paper--accent"/>
+<path d="M70.5 167.67 L85.5 167.67" class="fig-line fig-line--accent"/>
+<path d="M82.17 164.33 L85.5 167.67 L82.17 171" class="fig-line fig-line--accent"/>
+<path d="M85.5 174.33 L70.5 174.33" class="fig-line fig-line--accent"/>
+<path d="M73.83 171 L70.5 174.33 L73.83 177.67" class="fig-line fig-line--accent"/>
+<text x="78" y="197.2" text-anchor="middle" class="fig-text">bridge writes</text>
+<text x="78" y="213.2" text-anchor="middle" class="fig-text">the prompt and</text>
+<text x="78" y="229.2" text-anchor="middle" class="fig-text">a schema</text>
+<rect x="8" y="268" width="140" height="96" rx="4" class="fig-paper"/>
+<path d="M75.5 275.5 Q73 275.5 73 278" class="fig-line"/>
+<path d="M73 278 L73 280.5" class="fig-line"/>
+<path d="M73 280.5 Q73 283 70.5 283" class="fig-line"/>
+<path d="M70.5 283 Q73 283 73 285.5" class="fig-line"/>
+<path d="M73 285.5 L73 288" class="fig-line"/>
+<path d="M73 288 Q73 290.5 75.5 290.5" class="fig-line"/>
+<path d="M80.5 275.5 Q83 275.5 83 278" class="fig-line"/>
+<path d="M83 278 L83 280.5" class="fig-line"/>
+<path d="M83 280.5 Q83 283 85.5 283" class="fig-line"/>
+<path d="M85.5 283 Q83 283 83 285.5" class="fig-line"/>
+<path d="M83 285.5 L83 288" class="fig-line"/>
+<path d="M83 288 Q83 290.5 80.5 290.5" class="fig-line"/>
+<text x="78" y="309.2" text-anchor="middle" class="fig-text">WebLLM JSON</text>
+<text x="78" y="325.2" text-anchor="middle" class="fig-text">mode: grammar</text>
+<text x="78" y="341.2" text-anchor="middle" class="fig-text">limits each</text>
+<text x="78" y="357.2" text-anchor="middle" class="fig-text">token</text>
+<rect x="172" y="268" width="140" height="96" rx="4" class="fig-paper"/>
+<path d="M237 278 L247 278 L247 288 L237 288 L237 278" class="fig-line"/>
+<path d="M240.33 281.33 L243.67 281.33 L243.67 284.67 L240.33 284.67 L240.33 281.33" class="fig-line"/>
+<path d="M239.92 274.67 L239.92 278" class="fig-line"/>
+<path d="M239.92 288 L239.92 291.33" class="fig-line"/>
+<path d="M233.67 280.92 L237 280.92" class="fig-line"/>
+<path d="M247 280.92 L250.33 280.92" class="fig-line"/>
+<path d="M244.08 274.67 L244.08 278" class="fig-line"/>
+<path d="M244.08 288 L244.08 291.33" class="fig-line"/>
+<path d="M233.67 285.08 L237 285.08" class="fig-line"/>
+<path d="M247 285.08 L250.33 285.08" class="fig-line"/>
+<text x="242" y="309.2" text-anchor="middle" class="fig-text">model writes</text>
+<text x="242" y="325.2" text-anchor="middle" class="fig-text">{&quot;type&quot;:</text>
+<text x="242" y="341.2" text-anchor="middle" class="fig-text">&quot;tool_call&quot;,</text>
+<text x="242" y="357.2" text-anchor="middle" class="fig-text">...}</text>
+<rect x="172" y="148" width="140" height="96" rx="4" class="fig-paper fig-paper--accent"/>
+<path d="M234.5 167.67 L249.5 167.67" class="fig-line fig-line--accent"/>
+<path d="M246.17 164.33 L249.5 167.67 L246.17 171" class="fig-line fig-line--accent"/>
+<path d="M249.5 174.33 L234.5 174.33" class="fig-line fig-line--accent"/>
+<path d="M237.83 171 L234.5 174.33 L237.83 177.67" class="fig-line fig-line--accent"/>
+<text x="242" y="197.2" text-anchor="middle" class="fig-text">bridge maps</text>
+<text x="242" y="213.2" text-anchor="middle" class="fig-text">the envelope to</text>
+<text x="242" y="229.2" text-anchor="middle" class="fig-text">tool_calls</text>
+<rect x="172" y="28" width="140" height="96" rx="4" class="fig-paper"/>
+<path d="M235.33 47.67 L248.67 47.67 L248.67 57.67 L235.33 57.67 L235.33 47.67" class="fig-line"/>
+<path d="M242 47.67 L242 44.33" class="fig-line"/>
+<circle cx="242" cy="43.5" r="1.25" class="fig-head"/>
+<circle cx="239.5" cy="51.83" r="1.17" class="fig-head"/>
+<circle cx="244.5" cy="51.83" r="1.17" class="fig-head"/>
+<path d="M239.5 55.17 L244.5 55.17" class="fig-line"/>
+<text x="242" y="77.2" text-anchor="middle" class="fig-text">agent code</text>
+<text x="242" y="93.2" text-anchor="middle" class="fig-text">reads message.</text>
+<text x="242" y="109.2" text-anchor="middle" class="fig-text">tool_calls</text>
+<path d="M78 124 L78 141.37" class="fig-line"/>
+<path d="M78 148 L81.12 140.63 L74.88 140.63 Z" class="fig-head"/>
+<path d="M78 244 L78 261.37" class="fig-line"/>
+<path d="M78 268 L81.12 260.63 L74.88 260.63 Z" class="fig-head"/>
+<path d="M148 316 L165.37 316" class="fig-line"/>
+<path d="M172 316 L164.63 312.88 L164.63 319.12 Z" class="fig-head"/>
+<path d="M242 268 L242 250.63" class="fig-line fig-line--accent"/>
+<path d="M242 244 L238.88 251.37 L245.12 251.37 Z" class="fig-head--accent"/>
+<path d="M242 148 L242 130.63" class="fig-line fig-line--accent"/>
+<path d="M242 124 L238.88 131.37 L245.12 131.37 Z" class="fig-head--accent"/>
+</svg>
