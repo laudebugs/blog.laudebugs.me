@@ -4,14 +4,22 @@ import YearHeading from '../components/YearHeading.astro';
 import Base from '../layouts/Base.astro';
 import { allPosts, postPath, postYear } from '../lib/posts';
 import { groupByYear } from '../lib/tags';
+import { blogJsonLd } from '../lib/seo';
 import { formatDate } from '../lib/text';
 
 const posts = await allPosts();
 const [latest, ...rest] = posts;
+const description =
+  'Field notes by Laurence Ininda, a software engineer, on Angular, TypeScript, RxJS, and building web apps and AI agents.';
 const recent = groupByYear(rest.slice(0, 9), postYear);
 ---
 
-<Base title="Laurence Ininda / blog">
+<Base
+  title="Laurence Ininda / blog: Angular, TypeScript and AI agents"
+  shareTitle="Laurence Ininda / blog"
+  description={description}
+  structuredData={blogJsonLd(Astro.site as URL, description)}
+>
   <h1>Field notes on <em>work and projects</em></h1>
   <p class="lede">
     Thoughts on AI tooling and agentic building, working on libraries and applications on web, mobile and desktop; ideas

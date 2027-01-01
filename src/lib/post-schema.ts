@@ -7,6 +7,8 @@ export const postSchema = z
     publishedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'use YYYY-MM-DD'),
     slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
     summary: z.string().default(''),
+    /** What search results and share previews show, when `summary`, which the site shows, does not suit them. */
+    description: z.string().min(50).max(160).optional(),
     tags: z.array(z.string()).default([]),
     author: z.string().default('Laurence Ininda'),
     authorLink: z.url().default('https://bsky.app/profile/laudebugs.me'),
