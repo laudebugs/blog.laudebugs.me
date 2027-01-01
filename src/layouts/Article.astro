@@ -2,6 +2,8 @@
 import type { MarkdownHeading } from 'astro';
 import Base from './Base.astro';
 import { postPath, type Post } from '../lib/posts';
+import { postJsonLd, servedUrl } from '../lib/seo';
+import { tagSlug } from '../lib/tags';
 import { formatDate, headingHtml } from '../lib/text';
 
 interface Props {
@@ -13,10 +15,29 @@ interface Props {
 
 const { post, headings, previous, next } = Astro.props;
 const { data } = post;
+const site = Astro.site as URL;
+const description = data.description ?? data.summary;
+const cover = data.image && `/assets/post-covers/${data.image}`;
+const structuredData = postJsonLd({
+  title: data.title,
+  description,
+  url: data.canonicalUrl ?? servedUrl(postPath(post), site),
+  publishedOn: data.publishedOn,
+  tags: data.tags,
+  image: new URL(cover ?? '/og-image.png', site).href,
+});
 const toc = headings.filter((heading) => heading.depth === 2);
 ---
 
-<Base title={`${data.title} | Laurence Ininda / blog`} description={data.summary || undefined} canonicalUrl={data.canonicalUrl}>
+<Base
+  title={`${data.title} | Laurence Ininda / blog`}
+  shareTitle={data.title}
+  description={description || undefined}
+  canonicalUrl={data.canonicalUrl}
+  image={cover}
+  publishedOn={data.publishedOn}
+  structuredData={structuredData}
+>
   <link slot="head" rel="alternate" type="text/markdown" href={`${postPath(post)}.md`} />
   <div class="progress" data-progress hidden aria-hidden="true"></div>
   <div class="art">
@@ -35,9 +56,9 @@ const toc = headings.filter((heading) => heading.depth === 2);
       }
       <span hidden data-pagefind-meta="published">{formatDate(data.publishedOn)}</span>
       {
-        data.image && (
+        cover && (
           <figure class="cover" data-pagefind-ignore>
-            <img src={`/assets/post-covers/${data.image}`} alt={data.imageDescription} />
+            <img src={cover} alt={data.imageDescription} fetchpriority="high" />
             {data.imageCredit && <figcaption class="mono" set:html={data.imageCredit} />}
           </figure>
         )
@@ -50,7 +71,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
           <ul class="chips mono" aria-label="Topics">
             {data.tags.map((tag) => (
               <li>
-                <a href={`/topics/${tag.replaceAll(' ', '-')}`} data-pagefind-filter="tag">{tag}</a>
+                <a href={`/topics/${tagSlug(tag)}`} data-pagefind-filter="tag">{tag}</a>
               </li>
             ))}
           </ul>
@@ -156,6 +177,8 @@ const toc = headings.filter((heading) => heading.depth === 2);
     display: block;
     width: 100%;
     height: auto;
+    /* Holds the cover's space while it loads, so the text below does not jump. */
+    aspect-ratio: 16 / 9;
     max-height: 360px;
     object-fit: cover;
   }

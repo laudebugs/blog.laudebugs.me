@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { tag, count, posts } = Astro.props;
 ---
 
-<Base title={`${tag} | Laurence Ininda / blog`} description={`Posts about ${tag}, newest first.`}>
+<Base title={`Posts about ${tag} | Laurence Ininda / blog`} description={`Laurence Ininda's posts about ${tag}, including “${posts[0].data.title}”.`}>
   <p class="mono kicker">topic</p>
   <h1><em>{tag}</em></h1>
   <p class="lede">{count} {count === 1 ? 'post' : 'posts'}, newest first.</p>

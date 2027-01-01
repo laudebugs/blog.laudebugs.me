@@ -1,0 +1,5 @@
+# Cloudflare puts its managed rules, set in the dashboard, before this file.
+User-agent: *
+Allow: /
+
+Sitemap: https://blog.laudebugs.me/sitemap-index.xml

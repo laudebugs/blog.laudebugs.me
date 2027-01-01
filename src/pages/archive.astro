@@ -10,7 +10,7 @@ const years = groupByYear(posts, postYear);
 const first = years.at(-1)?.year;
 ---
 
-<Base title="Archive | Laurence Ininda / blog" description="Every post, newest first.">
+<Base title="Archive | Laurence Ininda / blog" description={`All ${posts.length} posts on Laurence Ininda's blog since ${first}, newest first: Angular, TypeScript, RxJS, GraphQL and AI agents.`}>
   <h1>Archive</h1>
   <p class="lede">All {posts.length} posts since {first}, newest first.</p>
 

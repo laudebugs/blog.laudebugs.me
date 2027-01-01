@@ -19,6 +19,8 @@ Posts are MDX files in `src/content/posts/<year>/`. Some have Sandpack and Stack
 
 A post first published on another site sets `canonicalUrl` in its front matter to the original's address. The page then names the original as canonical and credits it, and the sitemap leaves the page out. A line drawing goes in `src/assets/figures/<slug>/` and is placed with `<Figure name="<slug>/<file>" alt="…" caption="…" />`; it holds no colours of its own, so it follows the theme button. Every new post also adds its address to `fixtures/addresses.txt`.
 
+`description` is optional: 50 to 160 characters for search results and share previews, naming what a reader would search for. Without it they show `summary`, which is always what the site itself shows. A cover image should be about 1600 pixels wide and under 400 KB.
+
 When using twoslash, the `// comments` must be at the start of the line.
 
 ## Checks

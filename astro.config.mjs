@@ -6,6 +6,7 @@ import { transformerNotationDiff, transformerNotationFocus, transformerNotationH
 import { rendererRich, transformerTwoslash } from '@shikijs/twoslash';
 import { defineConfig } from 'astro/config';
 import remarkDirective from 'remark-directive';
+import { servedUrl } from './src/lib/seo.ts';
 import { codeFrame } from './src/plugins/code-frame.mjs';
 import { codeTheme } from './src/plugins/code-theme.mjs';
 import { crossPostPaths } from './src/plugins/cross-posts.mjs';
@@ -29,7 +30,11 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
-    sitemap({ filter: (page) => !crossPosts.has(new URL(page).pathname.replace(/\/$/, '')) }),
+    sitemap({
+      filter: (page) => !crossPosts.has(new URL(page).pathname.replace(/\/$/, '')),
+      // Cloudflare redirects an address with a trailing slash (wrangler.jsonc), so the sitemap lists the one it serves.
+      serialize: (item) => ({ ...item, url: servedUrl(new URL(item.url).pathname, new URL(item.url)) }),
+    }),
   ],
   markdown: {
     // Astro 7's default processor runs no remark or rehype plugins, so the posts use `unified()`.
